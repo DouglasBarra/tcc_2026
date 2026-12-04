@@ -29,3 +29,57 @@
 }{\caption{Custo de escrita por índice (razão com/sem o índice)}
 \label{tab:escrita}}{Fonte: Do autor.}
 \end{table}
+
+% ACRÉSCIMO 03/12/2026 (banca, prof. Allan): exemplos de consultas antes e depois do framework.
+% SQL copiado de pratica/experimento/catalogo.toml (F1 e S1); números da R2, cenário quente.
+\clearpage
+\section*{APÊNDICE B -- EXEMPLOS DE CONSULTAS ANTES E DEPOIS DO \textit{FRAMEWORK}}
+\addcontentsline{toc}{section}{APÊNDICE B -- EXEMPLOS DE CONSULTAS ANTES E DEPOIS DO FRAMEWORK}
+
+\begin{quadro}[H]
+\caption{Consulta F1 (AP1, função aplicada à coluna filtrada)}
+\label{quad:exemplo-f1}
+\footnotesize
+\textbf{Original} (800.856 páginas lidas):
+\begin{verbatim}
+SELECT COUNT(*) AS N FROM dbo.Posts
+WHERE YEAR(CreationDate) = 2008 AND MONTH(CreationDate) = 8
+\end{verbatim}
+\textbf{Prescrição} (47 páginas lidas, redução de 99,99\%):
+\begin{verbatim}
+CREATE INDEX ix_exp_posts_creationdate ON dbo.Posts (CreationDate)
+
+SELECT COUNT(*) AS N FROM dbo.Posts
+WHERE CreationDate >= '20080801' AND CreationDate < '20080901'
+\end{verbatim}
+{\footnotesize Fonte: Do autor.\par}
+\end{quadro}
+
+\begin{quadro}[H]
+\caption{Consulta S1 (AP2, subconsulta correlacionada)}
+\label{quad:exemplo-s1}
+\footnotesize
+\textbf{Original} (2.409.973 páginas lidas):
+\begin{verbatim}
+SELECT u.Id, u.DisplayName,
+  (SELECT COUNT(*) FROM dbo.Posts p
+    WHERE p.OwnerUserId = u.Id) AS Qtd,
+  (SELECT MAX(p.Score) FROM dbo.Posts p
+    WHERE p.OwnerUserId = u.Id) AS MaxScore,
+  (SELECT SUM(p.ViewCount) FROM dbo.Posts p
+    WHERE p.OwnerUserId = u.Id) AS Views
+FROM dbo.Users u WHERE u.Reputation >= 20000
+\end{verbatim}
+\textbf{Prescrição} (24.239 páginas lidas, redução de 99,0\%):
+\begin{verbatim}
+CREATE INDEX ix_exp_posts_owner_cob ON dbo.Posts (OwnerUserId)
+  INCLUDE (Score, ViewCount)
+
+SELECT u.Id, u.DisplayName, COUNT(p.Id) AS Qtd,
+       MAX(p.Score) AS MaxScore, SUM(p.ViewCount) AS Views
+FROM dbo.Users u LEFT JOIN dbo.Posts p ON p.OwnerUserId = u.Id
+WHERE u.Reputation >= 20000
+GROUP BY u.Id, u.DisplayName
+\end{verbatim}
+{\footnotesize Fonte: Do autor.\par}
+\end{quadro}

@@ -1751,8 +1751,10 @@ FUNCTION {inproceedings}
   format.in.ed.booktitle
   format.publisher.address output
   format.year output new.sentence
-  iso.date.place {abnt.alf 'skip$ {format.year output new.sentence} if$}
-                 {format.year output new.sentence} if$
+  % CORRECAO 03/12/2026 (banca): o ano ja sai na linha acima; as duas linhas abaixo
+  % o repetiam ("2025. 2025."). Mantidas comentadas para referencia.
+  % iso.date.place {abnt.alf 'skip$ {format.year output new.sentence} if$}
+  %                {format.year output new.sentence} if$
   format.bvolume.if.no.series output
   format.volume.number.series output
   format.pages output
