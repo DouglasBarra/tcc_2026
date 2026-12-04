@@ -1,0 +1,25 @@
+<section id="piora">
+<div class="trail"><p>Introdução</p><p>Conceitos</p><p>Métodos</p><p class="on">Resultados</p><p>Discussão</p><p>Conclusão</p></div>
+<h2 style="font-size:70px">Nem todo índice ajuda: a escolha precisa ser medida</h2>
+<div class="row">
+<div class="box" style="padding:20px 32px;gap:12px">
+<div style="display:flex;gap:24px;align-items:center"><p class="tag">S1</p><h3>O índice incompleto</h3></div>
+<svg aria-label="Do índice saem várias setas de ida e volta até a tabela" viewBox="0 0 740 112" width="740" height="112" style="width:740px;height:112px;"><rect x="6" y="10" width="150" height="92" rx="10" fill="#19a7ff" stroke="#111" stroke-width="6"/><path d="M30 36H132M30 56H132M30 76H98" stroke="#111" stroke-width="6"/><rect x="520" y="6" width="214" height="100" rx="10" fill="#fff" stroke="#111" stroke-width="6"/><path d="M520 34H734M520 58H734M520 82H734M592 6V106M664 6V106" stroke="#111" stroke-width="5"/><path d="M176 24H492M472 12L494 24L472 36M500 46H184M204 34L182 46L204 58M176 68H492M472 56L494 68L472 80M500 90H184M204 78L182 90L204 102" fill="none" stroke="#c8202b" stroke-width="6"/></svg>
+<p>Faltavam colunas: o banco voltou à tabela a cada linha.</p>
+<div style="display:flex;gap:28px;align-items:center;background:#c8202b;border-radius:14px;padding:8px 22px"><p class="mid" style="color:#ffffff;font-size:64px;line-height:72px;white-space:nowrap">2,06 vezes</p><p style="color:#ffffff;font-weight:700;white-space:nowrap">as páginas<br>da original</p></div>
+</div>
+<div class="box" style="padding:20px 32px;gap:12px">
+<div style="display:flex;gap:24px;align-items:center"><p class="tag">V4</p><h3>A ordem trocada</h3></div>
+<svg aria-label="Na ordem certa, as linhas do usuário ficam juntas; na ordem trocada, ficam espalhadas" viewBox="0 0 740 112" width="740" height="112" style="width:740px;height:112px;"><g stroke="#111" stroke-width="5"><rect x="6" y="6" width="34" height="100" fill="#fff"/><rect x="48" y="6" width="34" height="100" fill="#fff"/><rect x="90" y="6" width="34" height="100" fill="#19a7ff"/><rect x="132" y="6" width="34" height="100" fill="#19a7ff"/><rect x="174" y="6" width="34" height="100" fill="#19a7ff"/><rect x="216" y="6" width="34" height="100" fill="#fff"/><rect x="258" y="6" width="34" height="100" fill="#fff"/><rect x="448" y="6" width="34" height="100" fill="#c8202b"/><rect x="490" y="6" width="34" height="100" fill="#fff"/><rect x="532" y="6" width="34" height="100" fill="#fff"/><rect x="574" y="6" width="34" height="100" fill="#c8202b"/><rect x="616" y="6" width="34" height="100" fill="#fff"/><rect x="658" y="6" width="34" height="100" fill="#fff"/><rect x="700" y="6" width="34" height="100" fill="#c8202b"/></g><path d="M316 56H420M398 40L422 56L398 72" fill="none" stroke="#111" stroke-width="6"/></svg>
+<p>O índice veio com a pontuação antes do usuário.</p>
+<div style="display:flex;gap:28px;align-items:center;background:#c8202b;border-radius:14px;padding:8px 22px"><p class="mid" style="color:#ffffff;font-size:64px;line-height:72px;white-space:nowrap">75 vezes</p><p style="color:#ffffff;font-weight:700;white-space:nowrap">as páginas da<br>ordem certa</p></div>
+</div>
+</div>
+<p class="small" style="position:absolute;left:96px;top:774px;width:1728px">Mesmo com a ordem trocada, a V4 leu menos páginas do que sem índice.</p>
+<div class="take"><p>Sem medir, os dois índices pareceriam boas ideias</p></div>
+<aside>O experimento também mediu de propósito dois índices mal escolhidos, para mostrar por que a validação existe.
+
+Na S1, o índice acha as linhas certas mas não tem todas as colunas que a consulta pede. Para cada linha, o banco voltou à tabela buscar o resto. A consulta leu 2,06 vezes as páginas da original e passou de 7 para cerca de 40 segundos. O índice existia, foi usado e piorou.
+
+Na V4, são as mesmas duas colunas, só que em ordem invertida. Na ordem certa, a consulta leu 11 páginas. Na invertida, 825: 75 vezes as da ordem certa, embora ainda bem abaixo da consulta sem índice. Sem medir, os dois índices pareceriam boas ideias.</aside>
+</section>

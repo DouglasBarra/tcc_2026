@@ -1,0 +1,16 @@
+<section id="leitura">
+<p class="eye">Conceitos</p>
+<h2>Leitura lógica: a régua do trabalho</h2>
+<div class="row">
+<div class="box"><h3>O que é</h3><p>1 página lida da memória = 1 leitura lógica</p><p class="small">Contar as páginas folheadas, em vez de cronometrar a leitura</p></div>
+<div class="box"><h3>Por que não o tempo</h3><p>O tempo muda com a máquina; a contagem, não</p><p class="small">Depende do plano de execução, o caminho que o banco escolhe</p></div>
+</div>
+<div class="row" style="margin-top:48px">
+<div class="box blue"><p class="mid">138 de 150</p><p>grupos com leituras idênticas entre as repetições</p></div>
+</div>
+<aside>Antes do método, duas ideias que vão aparecer o tempo todo. A primeira é a minha régua. O banco guarda as tabelas em páginas, como um livro. Cada página que a consulta precisa ler conta como uma leitura lógica. Então, em vez de cronometrar a consulta, eu conto quantas páginas ela folheou.
+
+Por que não o tempo? Porque o tempo muda com a máquina e com o que mais está rodando nela. E o banco rodou emulado, num processador diferente do original. A contagem de páginas não depende disso: saiu idêntica entre as repetições em 138 de 150 grupos medidos. O que muda a contagem é o caminho que o banco escolhe para buscar os dados, o plano de execução.
+
+[Se perguntarem dos outros 12: todos têm key lookup ou laços aninhados; variaram até 6 páginas no cenário quente e cerca de 12% no frio.]</aside>
+</section>

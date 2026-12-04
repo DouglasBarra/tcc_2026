@@ -1,0 +1,18 @@
+<section id="ambiente">
+<p class="eye">Materiais e métodos</p>
+<h2>Dados e arquitetura</h2>
+<div style="position:absolute;left:128px;top:270px;width:1664px;display:flex;gap:56px;align-items:stretch">
+<div class="box" style="padding:32px 28px"><h3>Stack Overflow 2010</h3><p>Dados reais, 9 tabelas</p></div>
+<div class="box" style="padding:32px 28px"><h3>SQL Server 2022</h3><p>Docker, emulado</p></div>
+<div class="box" style="padding:32px 28px"><h3>Ferramenta em Python</h3><p>Três canais de medida</p></div>
+<div class="box" style="padding:32px 28px"><h3>SQLite</h3><p>Tabelas e figuras</p></div>
+</div>
+<x-connector x1="506" y1="390" x2="556" y2="390" head="end"></x-connector>
+<x-connector x1="936" y1="390" x2="986" y2="390" head="end"></x-connector>
+<x-connector x1="1366" y1="390" x2="1416" y2="390" head="end"></x-connector>
+<div style="position:absolute;left:128px;top:630px;width:1664px;display:flex;gap:32px">
+<div class="box blue" style="padding:28px 40px"><p class="mid">19,3 milhões</p><p>de linhas</p></div>
+<div class="box" style="padding:28px 40px"><p class="mid">~9 GB</p><p>depois de restaurado</p></div>
+</div>
+<aside>Os dados são reais: uma cópia do banco do Stack Overflow, o site de perguntas e respostas de programação, com dados de 2008 a 2010. São nove tabelas e 19,3 milhões de linhas. O banco é o SQL Server 2022, num contêiner Docker. Como o Management Studio não roda no Mac, foi usada uma ferramenta própria em Python. Ela executa cada consulta, coleta as medidas por três caminhos diferentes e grava tudo num arquivo SQLite. As tabelas e as figuras do artigo foram geradas desses arquivos.</aside>
+</section>

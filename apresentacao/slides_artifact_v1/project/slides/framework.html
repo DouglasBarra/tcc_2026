@@ -1,0 +1,22 @@
+<section id="framework">
+<p class="eye">Materiais e métodos</p>
+<h2>O framework de quatro camadas</h2>
+<div style="position:absolute;left:128px;top:270px;width:1664px;display:flex;gap:56px;align-items:stretch">
+<div class="box" style="padding:32px 28px"><h3>Diagnóstico</h3><p class="small">O exame</p><p>Achar o problema no plano de execução</p></div>
+<div class="box" style="padding:32px 28px"><h3>Análise</h3><p class="small">A causa</p><p>Ver os índices que já existem</p></div>
+<div class="box" style="padding:32px 28px"><h3>Prescrição</h3><p class="small">A receita</p><p>Reescrever, criar índice ou os dois</p></div>
+<div class="box" style="padding:32px 28px"><h3>Validação</h3><p class="small">O retorno</p><p>Medir antes e depois</p></div>
+</div>
+<x-connector x1="506" y1="400" x2="556" y2="400" head="end"></x-connector>
+<x-connector x1="936" y1="400" x2="986" y2="400" head="end"></x-connector>
+<x-connector x1="1366" y1="400" x2="1416" y2="400" head="end"></x-connector>
+<x-connector x1="1603" y1="620" x2="1603" y2="710" head="none"></x-connector>
+<x-connector x1="1603" y1="710" x2="317" y2="710" head="none"></x-connector>
+<x-connector x1="317" y1="710" x2="317" y2="620" head="end"></x-connector>
+<div class="take"><p>Redução abaixo de 20% ou efeito colateral negativo: volta ao diagnóstico</p></div>
+<aside>Agora o método. O framework tem quatro camadas e funciona parecido com uma consulta médica.
+
+O diagnóstico é o exame. Eu olho o plano de execução, que mostra o que o banco realmente fez, e procuro os sinais de antipadrão, como uma varredura da tabela inteira. A análise é entender a causa: falta um índice, ou existe um que a consulta não consegue usar? Aqui entra também o outro lado da conta, quanto um índice novo encarece as gravações. A prescrição é a receita: reescrever a consulta, criar um índice ou os dois, com a ordem das colunas justificada. E a validação é o retorno: medir antes e depois e comparar com o índice que o próprio SQL Server sugere.
+
+Se a redução ficou abaixo de 20%, ou se algo piorou, o processo volta ao diagnóstico. Isso aconteceu com uma consulta no experimento, e eu mostro nos resultados.</aside>
+</section>

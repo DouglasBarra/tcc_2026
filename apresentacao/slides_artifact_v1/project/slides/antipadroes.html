@@ -1,0 +1,16 @@
+<section id="antipadroes">
+<p class="eye">Materiais e métodos</p>
+<h2>Quatro classes de antipadrão</h2>
+<div class="grid2">
+<div class="box" style="padding:30px 36px"><div style="display:flex;gap:24px;align-items:center"><p class="tag">F</p><h3>Função na coluna</h3></div><p class="code">YEAR(CreationDate) = 2010</p></div>
+<div class="box" style="padding:30px 36px"><div style="display:flex;gap:24px;align-items:center"><p class="tag">S</p><h3>Subconsulta correlacionada</h3></div><p>No lugar de uma junção</p></div>
+<div class="box" style="padding:30px 36px"><div style="display:flex;gap:24px;align-items:center"><p class="tag">C</p><h3>Colunas demais</h3></div><p class="code">SELECT *</p></div>
+<div class="box" style="padding:30px 36px"><div style="display:flex;gap:24px;align-items:center"><p class="tag">V</p><h3>Varredura</h3></div><p>Falta de índice</p></div>
+</div>
+<div class="take"><p>19 consultas: 17 principais e 2 de controle</p></div>
+<aside>São quatro classes de antipadrão que aparecem com frequência na literatura e têm correção conhecida. Assim o experimento testa o método, e não a minha criatividade para inventar correções.
+
+F é função aplicada na coluna do filtro, como pedir que o ano da data seja 2010. O banco calcula a função linha por linha e não consegue ir direto ao trecho do índice. S é a subconsulta correlacionada, uma consulta dentro da outra que, pela definição da linguagem, é calculada para cada linha, quando uma junção resolveria. C é o SELECT asterisco, pedir todas as colunas quando só algumas são usadas. E V é a varredura por falta de índice.
+
+São 19 consultas: 17 principais e 2 de controle, casos em que se esperava que o próprio banco já contornasse o problema.</aside>
+</section>

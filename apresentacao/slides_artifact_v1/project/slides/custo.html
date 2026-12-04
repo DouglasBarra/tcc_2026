@@ -1,0 +1,12 @@
+<section id="custo">
+<p class="eye">Resultados</p>
+<h2>O preço do índice e o caso S2</h2>
+<div class="row">
+<div class="box"><h3>Log do UPDATE em Posts</h3><p>Framework: <b>3,0×</b></p><p>Nativo (SELECT *): <b>27,7×</b></p><p class="small">Framework: 1 a 3× na maioria dos índices. Exceção: INSERT em Badges e Users, 4,6 a 14,1×</p></div>
+<div class="box"><h3>S2: redução das leituras</h3><p>1ª volta: <b>6,4%</b></p><p>Índice nativo: <b>89,6%</b></p><p>2ª volta (pós-hoc): <b>95,9%</b></p><p class="small">Tempo de execução: 2,9 s → 34 ms</p></div>
+</div>
+<div class="take"><p>O método manual e a sugestão nativa se complementam</p></div>
+<aside>Índice não sai de graça: toda gravação na tabela também atualiza o índice. Esse custo foi medido pelo volume gravado no log. Nos índices do framework, ficou entre 1 e 3 vezes na maioria dos casos. A exceção foi o INSERT em quatro índices de duas tabelas de linha estreita, Badges e Users, de 4,6 a 14 vezes. Já o índice que o SQL Server sugere para SELECT asterisco em Posts copia as demais colunas, e o UPDATE chegou a quase 28 vezes.
+
+E a S2. A prescrição indexou a tabela que não era o gargalo. A maior parte das leituras vinha do filtro na tabela de postagens, e o índice nativo cobriu esse filtro. Como a S2 ficou abaixo de 20%, a regra do framework manda voltar ao diagnóstico. A segunda volta não estava prevista antes da coleta: ela foi medida depois de ver esse resultado, como análise pós-hoc. Nela, a S2 chegou a 95,9%, e o tempo de execução caiu de 2,9 segundos para 34 milissegundos.</aside>
+</section>

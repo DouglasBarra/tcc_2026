@@ -1,0 +1,13 @@
+<section id="dialogo">
+<p class="eye">Discussão</p>
+<h2>O que os resultados acrescentam</h2>
+<table>
+<tr><th style="width:34%">Trabalho</th><th>Neste experimento</th></tr>
+<tr><td>Wu et al. (2024)</td><td>Sugestão nativa sem custo de escrita: até 27,7× no log</td></tr>
+<tr><td>Gretscher e Dittrich (2025)</td><td>O otimizador converteu S5, mas não YEAR, DATEDIFF e UPPER</td></tr>
+<tr><td>Leis e Kuschewski (2021)</td><td>Mesma máquina: de 800.856 para 3 páginas (C2)</td></tr>
+<tr><td>Araújo et al. (2014)</td><td>Até 92,5% lá; reescrita isolada até 66,5% aqui</td></tr>
+</table>
+<p class="small" style="margin-top:32px">Araújo et al. podem ter usado outra métrica: comparação de ordem de grandeza.</p>
+<aside>E o que os meus resultados dizem a esses trabalhos. Wu e colegas mostram que parte dos métodos automáticos não considera o impacto das modificações. Aqui, a sugestão nativa do SQL Server também não informa esse custo, e um índice sugerido para SELECT asterisco custou quase 28 vezes no log do UPDATE. Com Gretscher e Dittrich, a pergunta é o que o otimizador já resolve sozinho. Ele converteu a subconsulta única do controle S5, e no controle F5 aproveitou o índice mesmo com a conversão da coluna. Mas não resolveu funções como YEAR e DATEDIFF na coluna, nem várias subconsultas sobre a mesma tabela. Com Leis e Kuschewski, o contraste é que a máquina ficou a mesma, e as leituras caíram de 800.856 para 3 páginas só mudando a consulta e o índice. Araújo e colegas relataram até 92,5% com reescrita automática. Aqui, a reescrita sozinha chegou a 66,5% no melhor caso e a zero em duas classes. Eles podem ter usado outra métrica, então comparo só a ordem de grandeza.</aside>
+</section>

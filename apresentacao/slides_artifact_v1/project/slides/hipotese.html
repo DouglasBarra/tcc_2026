@@ -1,0 +1,32 @@
+<section id="hipotese">
+<p class="eye">Resultados</p>
+<h2 style="margin-bottom:16px">16 das 17 consultas passaram do limiar</h2>
+<p>Cada barra é uma consulta. Mais alta = mais leituras lógicas evitadas (%, arredondado).</p>
+<div class="chart">
+<div class="c"><p class="v">100</p><div class="bar" style="height:340px"></div><p class="l">F1</p></div>
+<div class="c"><p class="v">100</p><div class="bar" style="height:340px"></div><p class="l">F2</p></div>
+<div class="c"><p class="v">99,9</p><div class="bar" style="height:340px"></div><p class="l">F3</p></div>
+<div class="c"><p class="v">99,4</p><div class="bar" style="height:338px"></div><p class="l">F4</p></div>
+<div class="c"><p class="v">99,0</p><div class="bar" style="height:337px"></div><p class="l">S1</p></div>
+<div class="c"><p class="v-red">6,4</p><div class="bar-red" style="height:22px"></div><p class="l">S2</p></div>
+<div class="c"><p class="v">28,9</p><div class="bar" style="height:98px"></div><p class="l">S3</p></div>
+<div class="c"><p class="v">97,2</p><div class="bar" style="height:330px"></div><p class="l">S4</p></div>
+<div class="c"><p class="v">100</p><div class="bar" style="height:340px"></div><p class="l">C1</p></div>
+<div class="c"><p class="v">100</p><div class="bar" style="height:340px"></div><p class="l">C2</p></div>
+<div class="c"><p class="v">100</p><div class="bar" style="height:340px"></div><p class="l">C3</p></div>
+<div class="c"><p class="v">99,6</p><div class="bar" style="height:339px"></div><p class="l">C4</p></div>
+<div class="c"><p class="v">100</p><div class="bar" style="height:340px"></div><p class="l">V1</p></div>
+<div class="c"><p class="v">100</p><div class="bar" style="height:340px"></div><p class="l">V2</p></div>
+<div class="c"><p class="v">99,9</p><div class="bar" style="height:340px"></div><p class="l">V3</p></div>
+<div class="c"><p class="v">100</p><div class="bar" style="height:340px"></div><p class="l">V4</p></div>
+<div class="c"><p class="v">98,9</p><div class="bar" style="height:336px"></div><p class="l">V5</p></div>
+</div>
+<x-connector x1="128" y1="676" x2="1640" y2="676" head="none" style="border-style:dashed"></x-connector>
+<p style="position:absolute;left:1652px;top:640px;width:140px;font-size:30px;line-height:36px;font-weight:700">limiar 20%</p>
+<div class="take"><p>Redução mediana: 99,9% · Tempos (relativos, emulação): 99,0%</p></div>
+<aside>Agora, os resultados. A pergunta era: o framework reduz pelo menos 20% da mediana das leituras lógicas? Neste gráfico, cada barra é uma consulta, e a altura mostra quantos por cento das leituras deixaram de ser feitas. A linha tracejada marca os 20%. Nas 17 consultas principais, a redução mediana foi de 99,9%. A consulta típica passou a ler cerca de um milésimo das páginas que lia antes. Dezesseis das 17 passaram do limiar. A exceção é a barra vermelha, a S2, com 6,4%, e eu volto a ela daqui a pouco.
+
+Nos tempos de processamento e de execução, a redução mediana foi de 99,0%. Como o banco rodou emulado, esses tempos servem para comparar antes e depois, não para comparar com outros trabalhos.
+
+[Os rótulos 100 são valores arredondados. O teste de Wilcoxon, p menor que 0,001, testa se houve mudança; o limiar de 20% é uma regra à parte.]</aside>
+</section>

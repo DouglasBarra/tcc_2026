@@ -1,0 +1,46 @@
+<mxfile host="drawio">
+  <diagram id="protocolo" name="Protocolo de medição">
+    <mxGraphModel dx="1400" dy="600" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1400" pageHeight="420" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <!-- início -->
+        <mxCell id="clone" value="&lt;b&gt;Restaurar clone&lt;/b&gt;&lt;br&gt;so_exp (SHA-256)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=10;fillColor=#EEF3F2;strokeColor=#4F5D6B;fontColor=#1B2430;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="0" y="60" width="130" height="90" as="geometry" />
+        </mxCell>
+        <!-- blocos -->
+        <mxCell id="a1" value="&lt;b&gt;A&lt;/b&gt;&lt;br&gt;Original" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#D55E00;strokeColor=none;fontColor=#FFFFFF;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="180" y="70" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="Reescrita" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#007A5E;strokeWidth=2;fontColor=#1B2430;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="350" y="70" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="Índice" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#007A5E;strokeWidth=2;fontColor=#1B2430;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="520" y="70" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="&lt;b&gt;Prescrição&lt;/b&gt;&lt;br&gt;reescrita + índice" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#007A5E;strokeColor=none;fontColor=#FFFFFF;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="690" y="70" width="140" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="b4" value="Índice nativo&lt;br&gt;(sugestão do SQL Server)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#FFFFFF;strokeColor=#4F5D6B;strokeWidth=2;dashed=1;fontColor=#1B2430;fontFamily=Arial;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry x="860" y="70" width="150" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="&lt;b&gt;A&lt;/b&gt;&lt;br&gt;Original" style="rounded=1;whiteSpace=wrap;html=1;arcSize=14;fillColor=#D55E00;strokeColor=none;fontColor=#FFFFFF;fontFamily=Arial;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="70" width="140" height="70" as="geometry" />
+        </mxCell>
+        <!-- setas -->
+        <mxCell id="e0" style="endArrow=block;endFill=1;html=1;strokeColor=#4F5D6B;strokeWidth=2;" edge="1" parent="1" source="clone" target="a1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e1" style="endArrow=block;endFill=1;html=1;strokeColor=#4F5D6B;strokeWidth=2;" edge="1" parent="1" source="a1" target="b1"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" style="endArrow=block;endFill=1;html=1;strokeColor=#4F5D6B;strokeWidth=2;" edge="1" parent="1" source="b1" target="b2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" style="endArrow=block;endFill=1;html=1;strokeColor=#4F5D6B;strokeWidth=2;" edge="1" parent="1" source="b2" target="b3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" style="endArrow=block;endFill=1;html=1;strokeColor=#4F5D6B;strokeWidth=2;" edge="1" parent="1" source="b3" target="b4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" style="endArrow=block;endFill=1;html=1;strokeColor=#4F5D6B;strokeWidth=2;" edge="1" parent="1" source="b4" target="a2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <!-- chave de deriva -->
+        <mxCell id="deriva" value="deriva &amp;gt; 25% entre os dois A → repetir o experimento" style="endArrow=none;startArrow=none;html=1;strokeColor=#D55E00;strokeWidth=2;dashed=1;edgeStyle=orthogonalEdgeStyle;rounded=1;fontColor=#D55E00;fontFamily=Arial;fontSize=15;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="250" y="20" /><mxPoint x="1110" y="20" /></Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

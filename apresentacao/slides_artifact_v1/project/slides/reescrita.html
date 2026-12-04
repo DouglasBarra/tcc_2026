@@ -1,0 +1,14 @@
+<section id="reescrita">
+<p class="eye">Resultados</p>
+<h2 style="margin-bottom:16px">Só reescrever não basta</h2>
+<p style="margin-bottom:56px">Redução mediana das leituras lógicas, nas 12 consultas com reescrita</p>
+<div class="hrow"><p class="hlab">Só a reescrita</p><div class="hbar-grey" style="width:8px"></div><p class="mid">0%</p></div>
+<div class="hrow"><p class="hlab">Só o índice</p><div class="hbar-grey" style="width:797px"></div><p class="mid">88,5%</p></div>
+<div class="hrow"><p class="hlab">Prescrição: os dois</p><div class="hbar" style="width:897px"></div><p class="mid num-blue">99,7%</p></div>
+<div class="take"><p>Os dois juntos leram menos que o índice isolado em 11 das 12 consultas</p></div>
+<aside>Aqui eu separo o efeito de cada recomendação, nas 12 consultas que têm reescrita. Só reescrever, sem criar índice, deu mediana zero. Nas classes de função e de SELECT asterisco, não mudou uma página sequer. Faz sentido: sem índice, o único caminho continua sendo ler a tabela inteira. O melhor caso foi a subconsulta S1, em que a reescrita sozinha reduziu 66,5%.
+
+Só criar o índice deu 88,5%. E os dois juntos leram menos que o índice sozinho em 11 das 12 consultas. A exceção foi a S4. Na maioria dos casos, reescrita e índice não são alternativas: um completa o outro.
+
+[Os 99,7% são a mediana da prescrição nestas mesmas 12 consultas, calculada da tabela do Apêndice A. Os 99,9% do slide anterior são das 17.]</aside>
+</section>

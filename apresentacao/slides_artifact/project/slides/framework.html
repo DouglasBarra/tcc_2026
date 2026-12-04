@@ -1,0 +1,23 @@
+<section id="framework">
+<div class="trail"><p>Introdução</p><p>Conceitos</p><p class="on">Métodos</p><p>Resultados</p><p>Discussão</p><p>Conclusão</p></div>
+<h2>O framework lembra um atendimento médico</h2>
+<div style="position:absolute;left:96px;top:240px;width:1728px;display:flex;gap:60px;align-items:stretch">
+<div class="box" style="height:436px;box-sizing:border-box;padding:24px 20px;gap:16px"><h3>Diagnóstico</h3><div class="fact" style="gap:12px"><svg aria-label="Lupa" viewBox="0 0 100 100" width="100" height="100" style="width:96px;height:96px;"><circle cx="42" cy="42" r="30" fill="#19a7ff" stroke="#111111" stroke-width="7"/><path d="M64 64 L90 90" fill="none" stroke="#111111" stroke-width="12" stroke-linecap="round"/></svg><p style="font-weight:800;letter-spacing:-1px;white-space:nowrap">O exame</p></div><p>Onde está o problema no plano?</p></div>
+<div class="box" style="height:436px;box-sizing:border-box;padding:24px 20px;gap:16px"><h3>Análise</h3><div class="fact" style="gap:12px"><svg aria-label="Coração com batimento" viewBox="0 0 100 100" width="100" height="100" style="width:96px;height:96px;"><path d="M50 88 L14 52 C-4 28 28 2 50 30 C72 2 104 28 86 52 Z" fill="#ffffff" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 50 H36 L44 34 L56 66 L64 50 H86" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg><p style="font-weight:800;letter-spacing:-1px;white-space:nowrap">A causa</p></div><p>Falta índice, ou falta usar o índice?</p></div>
+<div class="box" style="height:436px;box-sizing:border-box;padding:24px 20px;gap:16px"><h3>Prescrição</h3><div class="fact" style="gap:12px"><svg aria-label="Receita" viewBox="0 0 100 100" width="100" height="100" style="width:96px;height:96px;"><rect x="18" y="8" width="64" height="84" rx="8" fill="#ffffff" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 32 H68 M32 50 H68 M32 68 H52" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><rect x="36" y="2" width="28" height="14" fill="#19a7ff" stroke="#111111" stroke-width="5"/></svg><p style="font-weight:800;letter-spacing:-1px;white-space:nowrap">A receita</p></div><p>Reescrita, índice ou os dois</p></div>
+<div class="box" style="height:436px;box-sizing:border-box;padding:24px 20px;gap:16px"><h3>Validação</h3><div class="fact" style="gap:12px"><svg aria-label="Calendário com visto" viewBox="0 0 100 100" width="100" height="100" style="width:96px;height:96px;"><rect x="10" y="18" width="80" height="72" rx="8" fill="#ffffff" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 38 H90 M30 8 V26 M70 8 V26" fill="none" stroke="#111111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 62 L46 76 L70 50" fill="none" stroke="#006fb3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><p style="font-weight:800;letter-spacing:-1px;white-space:nowrap">O retorno</p></div><p>Medida antes e depois, com a mesma régua</p></div>
+</div>
+<x-connector x1="489" y1="450" x2="537" y2="450" head="end"></x-connector>
+<x-connector x1="936" y1="450" x2="984" y2="450" head="end"></x-connector>
+<x-connector x1="1383" y1="450" x2="1431" y2="450" head="end"></x-connector>
+<x-connector x1="1630" y1="696" x2="1630" y2="800" head="none"></x-connector>
+<x-connector x1="1633" y1="800" x2="287" y2="800" head="none"></x-connector>
+<x-connector x1="290" y1="800" x2="290" y2="696" head="end"></x-connector>
+<p class="lead" style="position:absolute;left:340px;top:712px;width:1240px;text-align:center;font-weight:700">O processo volta ao exame</p>
+<div class="take"><p>Quando: redução abaixo de 20% ou efeito colateral negativo</p></div>
+<aside>Agora o método. O framework tem quatro camadas e funciona parecido com uma consulta médica.
+
+O diagnóstico é o exame. Eu olho o plano de execução, que mostra o que o banco realmente fez, e procuro os sinais de antipadrão, como uma varredura da tabela inteira. A análise é entender a causa: falta um índice, ou existe um que a consulta não consegue usar? Aqui entra também o outro lado da conta, quanto um índice novo encarece as gravações. A prescrição é a receita: reescrever a consulta, criar um índice ou os dois, com a ordem das colunas justificada. E a validação é o retorno: medir antes e depois e comparar com o índice que o próprio SQL Server sugere.
+
+Se a redução ficou abaixo de 20%, ou se algo piorou, o processo volta ao diagnóstico. Isso aconteceu com uma consulta no experimento, e eu mostro nos resultados.</aside>
+</section>

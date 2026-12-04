@@ -1,0 +1,15 @@
+<section id="custo">
+<div class="trail"><p>Introdução</p><p>Conceitos</p><p>Métodos</p><p class="on">Resultados</p><p>Discussão</p><p>Conclusão</p></div>
+<h2>Todo índice tem um preço na hora de gravar</h2>
+<div style="display:flex;gap:44px;align-items:center;margin-bottom:24px">
+<svg aria-label="Uma linha nova chega e muda a tabela e o índice" viewBox="0 0 760 200" width="760" height="200" style="width:874px;height:230px"><rect x="6" y="66" width="190" height="68" rx="12" fill="#fff" stroke="#111" stroke-width="6"/><path d="M30 100H172" stroke="#111" stroke-width="8"/><path d="M208 88L390 48M368 38L394 46L376 68M208 112L390 152M376 132L394 154L368 162" fill="none" stroke="#111" stroke-width="6"/><rect x="420" y="8" width="334" height="84" rx="12" fill="#fff" stroke="#111" stroke-width="6"/><path d="M420 36H754M420 64H754M532 8V92M644 8V92" stroke="#111" stroke-width="5"/><rect x="420" y="110" width="334" height="84" rx="12" fill="#19a7ff" stroke="#111" stroke-width="6"/><path d="M446 138H728M446 166H640" stroke="#111" stroke-width="8"/></svg>
+<div style="width:810px"><p><b>Cada linha nova muda a tabela e também o índice.</b></p><p style="margin-top:12px">O log é o diário das mudanças.</p></div>
+</div>
+<div class="row">
+<div class="box blue" style="padding:18px 34px;gap:8px"><h3>Índice do framework</h3><p>Na maioria, de 1 a 3 vezes o log sem índice.</p></div>
+<div class="box" style="padding:18px 34px;gap:8px"><h3>Índice nativo (SELECT *)</h3><p>No UPDATE, o que o SQL Server sugere chega a quase 28 vezes.</p></div>
+</div>
+<p class="small" style="position:absolute;left:96px;top:766px;width:1728px">Exceção no framework: INSERT em Badges e Users, de 4,6 a 14 vezes.</p>
+<div class="take"><p>O trabalho mede o preço, e o desenvolvedor decide se compensa</p></div>
+<aside>Índice não sai de graça: toda gravação na tabela também atualiza o índice. Esse custo foi medido pelo volume gravado no log. Nos índices do framework, ficou entre 1 e 3 vezes na maioria dos casos. A exceção foi o INSERT em quatro índices de duas tabelas de linha estreita, Badges e Users, de 4,6 a 14 vezes. Já o índice que o SQL Server sugere para SELECT asterisco em Posts copia as demais colunas, e o UPDATE chegou a quase 28 vezes.</aside>
+</section>

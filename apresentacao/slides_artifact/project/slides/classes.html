@@ -1,0 +1,24 @@
+<section id="classes">
+<div class="trail"><p>Introdução</p><p>Conceitos</p><p>Métodos</p><p class="on">Resultados</p><p>Discussão</p><p>Conclusão</p></div>
+<h2>A classe da subconsulta foi a que mais variou</h2>
+<div class="row" style="gap:44px;align-items:center">
+<div style="width:980px">
+<p style="margin-bottom:34px">Barra longa: menos páginas lidas (mediana).</p>
+<div class="hrow" style="margin-bottom:34px"><p class="hlab" style="width:430px;white-space:nowrap">Função na coluna</p><div class="hbar" style="width:519px"></div></div>
+<div class="hrow" style="margin-bottom:34px"><p class="hlab" style="width:430px">Subconsulta</p><div class="hbar-red" style="width:328px"></div><p class="lead" style="font-weight:800">63,1%</p></div>
+<div class="hrow" style="margin-bottom:34px"><p class="hlab" style="width:430px">Colunas demais</p><div class="hbar" style="width:520px"></div></div>
+<div class="hrow" style="margin-bottom:0"><p class="hlab" style="width:430px">Falta de índice</p><div class="hbar" style="width:520px"></div></div>
+</div>
+<div class="box" style="gap:16px;padding:28px 34px">
+<h3>Na subconsulta</h3>
+<svg aria-label="Linha de zero a cem com quatro pontos: S2 e S3 perto do começo, S4 e S1 perto do fim" viewBox="0 0 620 96" width="620" height="96" style="width:620px;height:96px;"><path d="M16 48H604" stroke="#111" stroke-width="6" fill="none"/><path d="M16 26V70M604 26V70" stroke="#111" stroke-width="6" fill="none"/><circle cx="54" cy="48" r="28" fill="#c8202b" stroke="#111" stroke-width="6"/><circle cx="186" cy="48" r="28" fill="#ffffff" stroke="#111" stroke-width="6"/><circle cx="560" cy="48" r="28" fill="#19a7ff" stroke="#111" stroke-width="6"/><circle cx="594" cy="48" r="22" fill="#19a7ff" stroke="#111" stroke-width="6"/></svg>
+<div style="display:flex;justify-content:space-between"><p class="small" style="font-weight:700">S2, S3</p><p class="small" style="font-weight:700">S4, S1</p></div>
+<p>Duas consultas reduziram muito. Duas, pouco.</p>
+<p><b>Nenhuma teve 63,1%.</b></p>
+</div>
+</div>
+<div class="take"><p>A classe tem só quatro consultas: a análise é exploratória</p></div>
+<aside>Separando por classe, três das quatro ficaram praticamente no máximo: função na coluna, com 99,9%, e SELECT asterisco e falta de índice, com 100%, em valor arredondado. Agora olhem a linha da subconsulta: 63,1%, bem abaixo das outras.
+
+Esse número pede cuidado. A classe tem só quatro consultas. Duas reduziram mais de 97%, e duas reduziram pouco, 28,9% e 6,4%. Os 63,1% são o meio entre as duas do meio, não o resultado de nenhuma consulta. O que essa classe mostra de verdade é que o resultado variou muito. E o motivo está em duas consultas, a S2 e a S3.</aside>
+</section>

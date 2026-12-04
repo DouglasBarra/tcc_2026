@@ -1,0 +1,48 @@
+:root {
+  --ground: #f3f3f0; --surface: #ffffff; --surface-sunk: #e7e7e3; --shade-2: #b4b4af; --line: #cfcfca;
+  --ink: #111111; --ink-muted: #595955; --paper: #ffffff; --on-accent: #111111;
+  --study: #19a7ff; --study-ink: #006fb3; --alert: #c8202b; --on-alert: #ffffff;
+  --radius-m: 12px; --radius-l: 18px; --radius-xl: 24px;
+  --display: 'Patrick Hand SC', 'Trebuchet MS', sans-serif;
+  --mono: 'DM Mono', 'Courier New', monospace;
+}
+body { font-family: Figtree, Arial, sans-serif; color: var(--ink); }
+.eye { font-family: var(--mono); font-weight: 500; font-size: 28px; line-height: 36px; color: var(--study-ink); margin-bottom: 8px; }
+section { padding: 96px 128px 160px; background: var(--ground); color: var(--ink); counter-increment: page; }
+section::after { content: counter(page); position: absolute; right: 128px; bottom: 56px; width: 80px; font-family: var(--mono); font-size: 26px; line-height: 32px; text-align: right; color: var(--ink-muted); }
+h1 { font-family: var(--display); font-weight: 400; font-size: 88px; line-height: 96px; letter-spacing: 1px; color: var(--ink); }
+h2 { font-family: var(--display); font-weight: 400; font-size: 80px; line-height: 88px; letter-spacing: 1px; color: var(--ink); margin-bottom: 48px; }
+h3 { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 52px; letter-spacing: 1px; color: var(--ink); }
+p { font-size: 38px; line-height: 50px; color: var(--ink); }
+li { font-size: 40px; line-height: 54px; color: var(--ink); margin-bottom: 20px; }
+.lead { font-size: 40px; line-height: 54px; }
+.small { font-size: 28px; line-height: 38px; color: var(--ink-muted); }
+.row { display: flex; gap: 32px; align-items: stretch; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.box { flex: 1; background: var(--surface); border: 3px solid var(--ink); border-radius: 24px; box-shadow: 0 8px 0 #111111; padding: 36px 40px; display: flex; flex-direction: column; gap: 16px; }
+.blue { background: var(--study); }
+.red { background: var(--alert); }
+.num { font-family: var(--mono); font-weight: 500; font-size: 96px; line-height: 104px; letter-spacing: -2px; color: var(--ink); }
+.mid { font-family: var(--mono); font-weight: 500; font-size: 56px; line-height: 64px; color: var(--ink); }
+.num-blue { color: var(--study-ink); }
+.num-red { color: var(--alert); }
+.code { font-family: var(--mono); font-size: 30px; line-height: 40px; color: var(--ink); }
+.tag { align-self: flex-start; font-family: var(--mono); font-weight: 500; font-size: 40px; line-height: 48px; color: var(--on-accent); background: var(--study); border: 3px solid var(--ink); border-radius: 12px; padding: 4px 22px; }
+.take { position: absolute; left: 128px; top: 812px; width: 1664px; box-sizing: border-box; background: var(--ink); border-radius: 18px; padding: 24px 40px; }
+.take p { color: var(--paper); font-size: 38px; line-height: 48px; font-weight: 600; }
+.todo { background: var(--surface-sunk); border: 3px dashed var(--ink); border-radius: 18px; padding: 24px 36px; }
+.todo p { color: var(--ink-muted); }
+.chart { position: absolute; left: 128px; top: 350px; width: 1468px; height: 430px; display: flex; gap: 11px; align-items: flex-end; }
+.c { width: 76px; display: flex; flex-direction: column; align-items: center; }
+.c .v { font-family: var(--mono); font-size: 24px; line-height: 34px; color: var(--ink); white-space: nowrap; }
+.c .l { font-family: var(--mono); font-weight: 500; font-size: 26px; line-height: 36px; color: var(--ink); }
+.c .v-red { font-family: var(--mono); font-weight: 500; font-size: 24px; line-height: 34px; color: var(--alert); white-space: nowrap; }
+.bar { width: 60px; background: var(--study); border: 3px solid var(--ink); box-sizing: border-box; }
+.bar-red { width: 60px; background: var(--alert); border: 3px solid var(--ink); box-sizing: border-box; }
+.hrow { display: flex; align-items: center; gap: 28px; margin-bottom: 32px; }
+.hlab { width: 420px; font-size: 38px; line-height: 46px; font-weight: 600; }
+.hbar { height: 84px; background: var(--study); border: 3px solid var(--ink); box-sizing: border-box; border-radius: 6px; }
+.hbar-grey { height: 84px; background: var(--shade-2); border: 3px solid var(--ink); box-sizing: border-box; border-radius: 6px; }
+.hbar-red { height: 84px; background: var(--alert); border: 3px solid var(--ink); box-sizing: border-box; border-radius: 6px; }
+table { font-size: 36px; color: var(--ink); background: var(--surface); }
+x-connector { color: var(--ink); border-width: 4px; }

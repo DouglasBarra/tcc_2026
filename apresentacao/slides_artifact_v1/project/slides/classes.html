@@ -1,0 +1,13 @@
+<section id="classes">
+<p class="eye">Resultados</p>
+<h2 style="margin-bottom:16px">A subconsulta variou mais que as outras</h2>
+<p style="margin-bottom:36px">Redução mediana das leituras lógicas, por classe</p>
+<div class="hrow"><p class="hlab">F: função na coluna</p><div class="hbar" style="width:899px"></div><p class="mid">99,9%</p></div>
+<div class="hrow"><p class="hlab">S: subconsulta</p><div class="hbar-red" style="width:568px"></div><p class="mid num-red">63,1%</p></div>
+<div class="hrow"><p class="hlab">C: SELECT *</p><div class="hbar" style="width:900px"></div><p class="mid">100%</p></div>
+<div class="hrow"><p class="hlab">V: falta de índice</p><div class="hbar" style="width:900px"></div><p class="mid">100%</p></div>
+<div class="take"><p>S1: 99,0% · S4: 97,2% · S3: 28,9% · S2: 6,4% (análise exploratória)</p></div>
+<aside>Separando por classe, três das quatro ficaram praticamente no máximo: função na coluna, com 99,9%, e SELECT asterisco e falta de índice, com 100%, em valor arredondado. Agora olhem a linha da subconsulta: 63,1%, bem abaixo das outras.
+
+Esse número pede cuidado. A classe tem só quatro consultas. Duas reduziram mais de 97%, e duas reduziram pouco, 28,9% e 6,4%. Os 63,1% são o meio entre as duas do meio, não o resultado de nenhuma consulta. O que essa classe mostra de verdade é que o resultado variou muito. E o motivo está em duas consultas, a S2 e a S3.</aside>
+</section>

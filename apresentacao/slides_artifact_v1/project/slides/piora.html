@@ -1,0 +1,14 @@
+<section id="piora">
+<p class="eye">Resultados</p>
+<h2>Um índice mal escolhido pode piorar</h2>
+<div class="row">
+<div class="box"><h3>S1: faltam colunas</h3><p>Original: 2,4 milhões de páginas, 7 s</p><p>Índice incompleto: 4,96 milhões, ~40 s</p><p class="num num-red">2,06×</p><p>as leituras da original</p></div>
+<div class="box"><h3>V4: ordem invertida</h3><p>Ordem certa: 11 páginas</p><p>Ordem invertida: 825 páginas</p><p class="num num-red">75×</p><p>as leituras da ordem certa</p></div>
+</div>
+<div class="take"><p>Por isso existe a camada de validação</p></div>
+<aside>O experimento também mediu de propósito dois índices mal escolhidos, para mostrar por que a validação existe.
+
+Na S1, o índice acha as linhas certas mas não tem todas as colunas que a consulta pede. Para cada linha, o banco voltou à tabela buscar o resto. A consulta leu 2,06 vezes as páginas da original e passou de 7 para cerca de 40 segundos. O índice existia, foi usado e piorou.
+
+Na V4, são as mesmas duas colunas, só que em ordem invertida. Na ordem certa, a consulta leu 11 páginas. Na invertida, 825: 75 vezes as da ordem certa, embora ainda bem abaixo da consulta sem índice. Sem medir, os dois índices pareceriam boas ideias.</aside>
+</section>

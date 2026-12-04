@@ -1,0 +1,28 @@
+<section id="reescrita">
+<div class="trail"><p>Introdução</p><p>Conceitos</p><p>Métodos</p><p class="on">Resultados</p><p>Discussão</p><p>Conclusão</p></div>
+<h2>Reescrita e índice funcionam melhor juntos</h2>
+<div class="row">
+<div class="box" style="padding:20px 34px;gap:10px"><h3>Só reescrever</h3>
+<svg aria-label="Livro aberto com todas as linhas marcadas" viewBox="0 0 300 130" width="300" height="130" style="width:323px;height:140px"><path d="M150 20C110 4 50 4 14 16V118C50 106 110 106 150 122C190 106 250 106 286 118V16C250 4 190 4 150 20Z" fill="#fff" stroke="#111" stroke-width="6"/><path d="M150 20V122" stroke="#111" stroke-width="6"/><path d="M36 38H126M36 60H126M36 82H126M174 38H264M174 60H264M174 82H264" stroke="#c8202b" stroke-width="9"/></svg>
+<p>O banco ainda folheia o livro inteiro.</p>
+<div style="flex:1"></div>
+<div class="hbar-grey" style="width:470px;height:52px"></div></div>
+<div class="box" style="padding:20px 34px;gap:10px"><h3>Só indexar</h3>
+<svg aria-label="Livro com marcador e metade das linhas marcadas" viewBox="0 0 300 130" width="300" height="130" style="width:323px;height:140px"><path d="M150 20C110 4 50 4 14 16V118C50 106 110 106 150 122C190 106 250 106 286 118V16C250 4 190 4 150 20Z" fill="#fff" stroke="#111" stroke-width="6"/><path d="M150 20V122" stroke="#111" stroke-width="6"/><path d="M36 38H126M36 60H126M36 82H126" stroke="#111" stroke-width="5"/><path d="M174 38H264M174 60H264M174 82H264" stroke="#19a7ff" stroke-width="9"/><path d="M228 4V52L244 40L260 52V4Z" fill="#19a7ff" stroke="#111" stroke-width="5"/></svg>
+<p>A consulta nem sempre usa bem o índice.</p>
+<div style="flex:1"></div>
+<div class="hbar-grey" style="width:54px;height:52px"></div></div>
+<div class="box" style="padding:20px 34px;gap:10px"><h3>Prescrição</h3>
+<svg aria-label="Livro com marcador e uma única linha marcada" viewBox="0 0 300 130" width="300" height="130" style="width:323px;height:140px"><path d="M150 20C110 4 50 4 14 16V118C50 106 110 106 150 122C190 106 250 106 286 118V16C250 4 190 4 150 20Z" fill="#fff" stroke="#111" stroke-width="6"/><path d="M150 20V122" stroke="#111" stroke-width="6"/><path d="M36 38H126M36 60H126M36 82H126M174 38H216M174 82H264" stroke="#111" stroke-width="5"/><path d="M174 60H264" stroke="#19a7ff" stroke-width="13"/><path d="M228 4V52L244 40L260 52V4Z" fill="#19a7ff" stroke="#111" stroke-width="5"/></svg>
+<p>Os dois juntos levam o banco direto ao trecho.</p>
+<div style="flex:1"></div>
+<div class="hbar" style="width:12px;height:52px"></div></div>
+</div>
+<p class="small" style="position:absolute;left:96px;top:766px;width:1728px">Barra: páginas ainda lidas (mediana de 12 consultas). Exceção: S4.</p>
+<div class="take"><p>A prescrição leu menos que o índice isolado em 11 das 12 consultas</p></div>
+<aside>Aqui eu separo o efeito de cada recomendação, nas 12 consultas que têm reescrita. Só reescrever, sem criar índice, deu mediana zero. Nas classes de função e de SELECT asterisco, não mudou uma página sequer. Faz sentido: sem índice, o único caminho continua sendo ler a tabela inteira. O melhor caso foi a subconsulta S1, em que a reescrita sozinha reduziu 66,5%.
+
+Só criar o índice deu 88,5%. E os dois juntos leram menos que o índice sozinho em 11 das 12 consultas. A exceção foi a S4. Na maioria dos casos, reescrita e índice não são alternativas: um completa o outro.
+
+[Os 99,7% são a mediana da prescrição nestas mesmas 12 consultas, calculada da tabela do Apêndice A. Os 99,9% do slide anterior são das 17.]</aside>
+</section>

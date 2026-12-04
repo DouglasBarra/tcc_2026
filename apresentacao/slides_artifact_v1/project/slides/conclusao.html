@@ -1,0 +1,19 @@
+<section id="conclusao">
+<p class="eye">Conclusão</p>
+<h2>Objetivo atingido, com uma ressalva</h2>
+<div class="row">
+<div class="box blue"><p class="num">99,9%</p><p>redução mediana das leituras lógicas</p></div>
+<div class="box"><p class="num num-red">S2</p><p>só passou do limiar na 2ª volta, pós-hoc</p></div>
+</div>
+<ul style="margin-top:48px">
+<li>Reescrita isolada: 0% em função e em SELECT *</li>
+<li>Contribuições: <i>framework</i>, catálogo, protocolo e evidência experimental</li>
+<li>Limites: emulação, um conjunto de dados, um sistema gerenciador, sem concorrência</li>
+<li>Aplicação do <i>framework</i> pelo próprio autor</li>
+</ul>
+<aside>Voltando ao objetivo: propor um framework de quatro camadas, com o critério de reduzir em pelo menos 20% a mediana das leituras lógicas. O objetivo foi atingido. A redução mediana foi de 99,9% nas 17 consultas principais, com uma ressalva: a S2 só passou do limiar na segunda volta, que foi pós-hoc.
+
+O que eu levo para a prática: sozinha, a reescrita não reduziu as leituras nas classes de função e de SELECT asterisco. E um índice mal escolhido chegou a 2,06 vezes as leituras da original. As contribuições são o framework, o catálogo com 19 consultas, o protocolo de medição, com o custo de escrita incluído, e a evidência do experimento.
+
+As limitações principais: o banco rodou emulado, usei um só conjunto de dados e um só sistema gerenciador, não testei com vários usuários ao mesmo tempo, e o framework foi aplicado por mim mesmo.</aside>
+</section>
