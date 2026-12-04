@@ -23,8 +23,8 @@ Variáveis opcionais: `TCCLAB_RESULTADOS` (padrão `../experimento/resultados`),
 ## Testes
 
 ```bash
-.venv/bin/python -m pytest backend -q        # 73 testes: API com SQLite sintético e Conexao FALSA (nunca SQL Server)
-cd frontend && npm test && npm run build     # 118 testes (vitest) e build de produção
+.venv/bin/python -m pytest backend -q        # 87 testes: API com SQLite sintético e Conexao FALSA (nunca SQL Server)
+cd frontend && npm test && npm run build     # 128 testes (vitest) e build de produção
 ```
 
 Os dados sintéticos existem **só** em `backend/tests/` e `frontend/src/__testes__/`, rotulados como tal; a interface em uso real lê apenas SQLite gravado por `tcclab`.
@@ -55,5 +55,6 @@ ao-vivo/              SQLite das validações ao vivo (criada sob demanda; nunca
 | `GET /rodadas/{r}/planos/{plan_id}`, `GET /consultas/{id}/planos-salvos[/{rotulo}]` | XML do plano e resumo de operadores (`tcclab.plano`) |
 | `POST /consultas/{id}/diagnostico` | `tcclab.diagnostico` sobre o SQL do catálogo e um plano salvo (offline) |
 | `POST /ao-vivo/diagnosticar`, `POST /ao-vivo/validar`, `GET /ao-vivo/trabalhos[/{id}]` | caminhos ao vivo (desligados por padrão, atrás da trava) |
+| `POST /ao-vivo/consulta-livre`, `GET /ao-vivo/consulta-livre/{id}` | consulta livre (tela `#/consulta-livre`): validar, conectar, plano estimado, diagnóstico, prescrição e verificação opcional da reescrita, com log por etapa; só em memória, nada entra em resultados/ |
 
 Docs interativas do FastAPI: `/api/docs`.

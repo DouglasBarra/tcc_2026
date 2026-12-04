@@ -75,7 +75,16 @@ export default function Ambiente() {
                         <Campo rotulo="MAXDOP da instância" numero valor={amb.maxdop} origem={o('maxdop')} />
                         <Campo rotulo="MAXDOP no escopo do banco (parâmetro da rodada)" numero valor={par?.maxdop} origem={{ rodada, tabela: 'rodada', metrica: 'maxdop' }} />
                         <Campo rotulo="MAXDOP efetivo medido no início do experimento" numero valor={amb.maxdop_efetivo} origem={o('bruto_json.maxdop_efetivo')} />
-                        <Campo rotulo="Opções do escopo do banco (sys.database_scoped_configurations)" valor={amb.config_escopo_banco ? Object.entries(amb.config_escopo_banco).map(([k, v]) => `${k} = ${v}`).join(' · ') : 'não registrado neste instantâneo (captura anterior à leitura do escopo do banco)'} />
+                        <Campo
+                          rotulo={<>Opções do escopo do banco <span className="sub">(sys.<wbr />database_<wbr />scoped_<wbr />configurations)</span></>}
+                          valor={amb.config_escopo_banco ? (
+                            <ul className="lista-opcoes">
+                              {Object.entries(amb.config_escopo_banco).map(([k, v]) => (
+                                <li key={k} className="mono">{k.split('_').map((p, i) => <span key={i}>{i ? <>_<wbr /></> : null}{p}</span>)} = {String(v)}</li>
+                              ))}
+                            </ul>
+                          ) : 'não registrado neste instantâneo (captura anterior à leitura do escopo do banco)'}
+                        />
                         <Campo rotulo="Custo mínimo para paralelismo" numero valor={amb.cost_threshold} origem={o('cost_threshold')} />
                         <Campo rotulo="Memória máxima do SQL Server (MB)" numero valor={amb.max_server_memory_mb} origem={o('max_server_memory_mb')} />
                       </dl>

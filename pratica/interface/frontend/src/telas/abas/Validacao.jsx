@@ -175,6 +175,9 @@ export default function Validacao({ id, rodada, validacao, escrita, estado, deta
         );
       })}
 
+      <details className="detalhes-tec">
+        <summary>Gráficos das repetições <span className="sub">cada execução medida e a razão depois ÷ antes com intervalo de confiança</span></summary>
+        <div className="detalhes-corpo">
       <section className="cartao" aria-labelledby="h-graf">
         <header>
           <h3 id="h-graf">Distribuição das repetições e razão com IC</h3>
@@ -204,6 +207,8 @@ export default function Validacao({ id, rodada, validacao, escrita, estado, deta
         ))}
         <div className="corpo"><LegendaSeries itens={dados.variantes.map((v) => v.nome)} /></div>
       </section>
+        </div>
+      </details>
 
       <details className="detalhes-tec">
         <summary>Detalhes técnicos <span className="sub">critério pré-registrado, outro regime, avisos ({dados.avisos.length}), determinismo e registro da coleta</span></summary>

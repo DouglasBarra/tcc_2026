@@ -1,0 +1,145 @@
+/* Consulta livre ao vivo: log no estilo "job log" de pipeline de CI (sempre escuro, nos dois temas) e a tela de resultado.
+   Cores do terminal escolhidas para contraste >= 4,5:1 sobre --tj-bg. */
+.tj {
+  --tj-bg: #16171a;
+  --tj-topo: #202125;
+  --tj-borda: #303137;
+  --tj-texto: #e4e4e7;
+  --tj-apagado: #9a9aa3;
+  --tj-num: #8b8c95;
+  --tj-ok: #6fd39a;
+  --tj-erro: #ff8a80;
+  --tj-aviso: #f1c35d;
+  --tj-cmd: #8ab8ff;
+  --tj-hover: #1f2024;
+  border-radius: var(--raio-g);
+  overflow: hidden;
+  border: 1px solid var(--tj-borda);
+  background: var(--tj-bg);
+  color: var(--tj-texto);
+  box-shadow: var(--sombra-2);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tj-topo {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  padding: 10px 16px; background: var(--tj-topo); border-bottom: 1px solid var(--tj-borda);
+  font-size: 15.5px;
+}
+.tj-nome { font-family: var(--fonte-mono); font-weight: 600; font-size: 15px; }
+.tj-meta { color: var(--tj-apagado); font-size: 15px; }
+.tj-espaco { flex: 1; }
+.tj-pulso { animation: tj-pulso 1.4s ease-in-out infinite; }
+@keyframes tj-pulso { 50% { opacity: 0.45; } }
+
+.tj-selo {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 6px; border-radius: 999px;
+  font-weight: 600; font-size: 14.5px; border: 1px solid currentColor;
+}
+.tj-selo-rodando { color: var(--tj-cmd); }
+.tj-selo-ok { color: var(--tj-ok); }
+.tj-selo-falhou { color: var(--tj-erro); }
+
+.tj-corpo {
+  font-family: var(--fonte-mono); font-size: 14.5px; line-height: 1.6;
+  padding: 10px 0 14px; overflow: auto; height: min(60vh, 560px); min-height: 260px;
+  scroll-behavior: smooth;
+}
+.tj-corpo:focus-visible { outline: 2px solid var(--tj-cmd); outline-offset: -2px; }
+.tj-linha {
+  display: grid; grid-template-columns: 3.4em minmax(0, 1fr); align-items: baseline;
+  padding: 0 16px 0 0; animation: tj-entrar 0.18s ease-out;
+}
+.tj-linha:hover { background: var(--tj-hover); }
+.tj-num { color: var(--tj-num); text-align: right; padding-right: 14px; user-select: none; font-size: 13px; }
+.tj-texto { white-space: pre-wrap; word-break: break-word; }
+@keyframes tj-entrar { from { opacity: 0; transform: translateY(2px); } }
+
+/* cabecalho de secao (etapa) */
+.tj-cab {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: grid; grid-template-columns: 3.4em 1.1em 1.6em minmax(0, 1fr) auto; align-items: center;
+  padding: 3px 16px 3px 0; margin-top: 6px; font-family: var(--fonte-mono); font-size: 14.5px; font-weight: 700; color: var(--tj-texto);
+  animation: tj-entrar 0.18s ease-out;
+}
+.tj-cab:hover { background: var(--tj-hover); }
+.tj-cab:focus-visible { outline: 2px solid var(--tj-cmd); outline-offset: -2px; }
+.tj-seta { color: var(--tj-apagado); display: inline-block; transition: transform 0.15s; font-size: 16px; line-height: 1; }
+.tj-seta.aberta { transform: rotate(90deg); }
+.tj-dur { color: var(--tj-apagado); font-weight: 400; font-size: 13.5px; padding-left: 12px; white-space: nowrap; }
+.tj-secao-falhou { background: color-mix(in srgb, var(--tj-erro) 9%, transparent); box-shadow: inset 3px 0 0 var(--tj-erro); }
+.tj-cancelada-linha { cursor: default; color: var(--tj-apagado); font-weight: 400; }
+.tj-cancelada-linha:hover { background: transparent; }
+
+/* niveis das linhas */
+.tj-cmd .tj-texto { color: var(--tj-cmd); font-weight: 600; }
+.tj-ok .tj-texto { color: var(--tj-ok); }
+.tj-erro .tj-texto { color: var(--tj-erro); }
+.tj-aviso .tj-texto { color: var(--tj-aviso); }
+.tj-info .tj-texto { color: var(--tj-texto); }
+.tj-final { margin-top: 10px; font-weight: 700; }
+
+/* icones de estado */
+.tj-icone {
+  display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; border-radius: 50%;
+  font-size: 12px; font-weight: 800; line-height: 1; font-family: var(--fonte-ui); flex: none;
+}
+.tj-icone.tj-ok { background: var(--tj-ok); color: #0d1f14; }
+.tj-icone.tj-falhou { background: var(--tj-erro); color: #2a0c09; }
+.tj-icone.tj-aviso { background: var(--tj-aviso); color: #2a1e05; }
+.tj-icone.tj-pulada, .tj-icone.tj-cancelada { background: transparent; border: 1.5px solid var(--tj-apagado); color: var(--tj-apagado); }
+.tj-icone.tj-rodando { border: 2px solid color-mix(in srgb, var(--tj-cmd) 30%, transparent); border-top-color: var(--tj-cmd); animation: tj-girar 0.8s linear infinite; }
+.tj-icone.tj-pendente { border: 1.5px solid var(--tj-num); }
+@keyframes tj-girar { to { transform: rotate(360deg); } }
+
+.tj-cursor { display: inline-block; width: 0.6em; height: 1.1em; background: var(--tj-texto); vertical-align: text-bottom; animation: tj-piscar 1s steps(1) infinite; }
+@keyframes tj-piscar { 50% { opacity: 0; } }
+
+/* ---------------------------------------------------------------- tela da consulta livre */
+.cl-editor { height: 210px; border-top: 1px solid var(--borda); }
+.cl-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 22px; border-top: 1px solid var(--borda); }
+.cl-barra .espaco { flex: 1; }
+.cl-check { display: inline-flex; align-items: center; gap: 8px; color: var(--texto-2); font-size: 16px; cursor: pointer; }
+.cl-check input { width: 18px; height: 18px; accent-color: var(--acento); }
+.cl-btn-rodar { min-height: 42px; padding-inline: 18px; font-size: 17px; display: inline-flex; align-items: center; gap: 8px; }
+.cl-trocar { animation: cl-entrar 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes cl-entrar { from { opacity: 0; transform: translateY(8px); } }
+.cl-acoes { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.cl-resumo { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); }
+.cl-tile { background: var(--bg-2); border: 1px solid var(--borda); border-radius: var(--raio-g); padding: 14px 18px; display: grid; gap: 2px; }
+.cl-tile .valor { font-family: var(--fonte-titulo); font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cl-tile .rotulo { color: var(--texto-2); font-size: 15.5px; }
+.cl-tile.erro { box-shadow: inset 3px 0 0 var(--erro); }
+.cl-tile.ok { box-shadow: inset 3px 0 0 var(--ok); }
+.cl-tile.acento { box-shadow: inset 3px 0 0 var(--acento); }
+.cl-acoes > .aviso { flex: 1 1 28em; }
+.numero-camada { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--acento-fundo); color: var(--acento); font-family: var(--fonte-ui); font-weight: 700; font-size: 15px; }
+
+/* botao "+ Nova consulta" na lista lateral da tela Consulta */
+.btn-nova-consulta { display: flex; justify-content: center; align-items: center; gap: 6px; width: 100%; margin-bottom: 10px; text-decoration: none; min-height: 40px; }
+
+/* ritmo de apresentacao: comandos "$ ..." aparecem como se fossem digitados (fonte monoespacada: 1ch por caractere) */
+.tj-digitando {
+  display: inline-block; white-space: nowrap; overflow: hidden; vertical-align: bottom;
+  max-width: calc(var(--tj-n, 40) * 1ch + 1ch);
+  border-right: 0.6ch solid transparent;
+  animation: tj-digitar var(--tj-ms, 800ms) steps(var(--tj-n, 40), end) both, tj-caret 0.7s step-end 3;
+}
+@keyframes tj-digitar { from { max-width: 0; } }
+@keyframes tj-caret { 50% { border-right-color: var(--tj-cmd); } }
+@media (prefers-reduced-motion: reduce) { .tj-digitando { animation: none; } }
+
+/* resultado da consulta livre em abas, como as consultas do catalogo */
+.cl-abas { background: var(--bg-2); border: 1px solid var(--borda); border-radius: var(--raio-g); overflow: hidden; box-shadow: var(--sombra-1); }
+.cl-abas .painel-corpo { display: grid; gap: 20px; align-content: start; background: var(--bg); overflow: visible; }
+.lista-causas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lista-causas li { display: block; }
+.lista-causas li > strong { margin-right: 10px; font-size: 18px; vertical-align: middle; }
+.lista-causas li > .sub { margin-top: 4px; }
+
+/* "Ganho esperado com os indices": numeros grandes, para ler de longe na apresentacao */
+.tabela-ganho th[scope='row'] { font-size: 22px; vertical-align: middle; }
+.tabela-ganho td { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; vertical-align: middle; padding-top: 18px; padding-bottom: 18px; }
+.tabela-ganho td.reducao { font-size: 36px; font-weight: 800; color: var(--ok, #1f7a4d); }
+.tabela-ganho thead th { font-size: 17px; }

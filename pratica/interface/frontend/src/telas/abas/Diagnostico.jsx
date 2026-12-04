@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useApi } from '../../hooks/useApi.js';
 import { enviar, mensagemDeErro, ApiError } from '../../lib/api.js';
 import { Aviso, Badge, Carregando, EstadoVazio } from '../../componentes/EstadoVazio.jsx';
@@ -82,7 +82,7 @@ export function ResultadoDiagnostico({ r, declarado }) {
       )}
       <details>
         <summary className="sub">Limiares usados pelas regras (suposições a calibrar, segundo o módulo)</summary>
-        <dl className="kv">{Object.entries(r.limiares ?? {}).map(([k, v]) => (<><dt key={`k${k}`} className="mono">{k}</dt><dd key={`v${k}`} className="mono">{String(v)}</dd></>))}</dl>
+        <dl className="kv">{Object.entries(r.limiares ?? {}).map(([k, v]) => (<Fragment key={k}><dt className="mono">{k}</dt><dd className="mono">{String(v)}</dd></Fragment>))}</dl>
       </details>
     </>
   );

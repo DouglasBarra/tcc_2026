@@ -4,7 +4,7 @@ import { Aviso, Badge, Carregando, EstadoVazio } from '../componentes/EstadoVazi
 import { Num } from '../componentes/Num.jsx';
 import { montarHash } from '../lib/roteador.js';
 import { mensagemDeErro } from '../lib/api.js';
-import { rotuloPapel, rotuloSeletividade } from '../lib/formatar.js';
+import { fmtLegendaSeletividade, rotuloPapel, rotuloSeletividade } from '../lib/formatar.js';
 
 const SELETIVIDADES = ['alta', 'media', 'baixa'];
 
@@ -57,7 +57,7 @@ export default function Catalogo() {
         <header><h2 id="t-dist">Distribuição por antipadrão e seletividade</h2></header>
         <div className="corpo sem-padding rolagem">
           <table className="tabela">
-            <caption>Quantidade de consultas. {dados.legenda_seletividade ? `Seletividade: ${dados.legenda_seletividade}` : null}</caption>
+            <caption>Quantidade de consultas. {dados.legenda_seletividade ? `Seletividade: ${fmtLegendaSeletividade(dados.legenda_seletividade)}.` : null}</caption>
             <thead>
               <tr>
                 <th scope="col">Antipadrão</th>

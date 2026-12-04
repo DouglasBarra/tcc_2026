@@ -1,0 +1,8 @@
+implementar um botão de adicionar consulta na aba consulta
+onde eu iria conseguir escrever uma consulta ao banco de dados
+e dai quando eu executar o diagnostico ao vivo, faça o diagnostico
+mostrando como se fosse um terminal do gitlab pipelines o que está 
+acontecendo no background e depois que tiver pronto trocar para a tela normal
+e mostrar todos o diagnostico com as correções e tudo.
+essa consulta não precisa entrar nos gráficos, mas é que seria
+bom pra mostrar pra banca na apresentação.

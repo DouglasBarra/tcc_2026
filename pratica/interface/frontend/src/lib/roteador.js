@@ -1,5 +1,5 @@
 // Roteador por hash (#/painel, #/catalogo, #/consulta/F1?rodada=r1&aba=validacao). Sem dependencia externa.
-export const TELAS = ['painel', 'catalogo', 'consulta', 'historico', 'ambiente'];
+export const TELAS = ['painel', 'catalogo', 'consulta', 'consulta-livre', 'historico', 'ambiente'];
 
 export function analisarHash(hash) {
   const bruto = (hash || '').replace(/^#\/?/, '');

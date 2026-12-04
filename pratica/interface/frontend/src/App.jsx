@@ -5,21 +5,22 @@ import { analisarHash, montarHash } from './lib/roteador.js';
 import { aplicarTema, guardar, lerPreferencia, proximaPreferencia, recuperar, salvarPreferencia } from './lib/tema.js';
 import { fmtHa, rotuloEstadoRodada, rotuloTipoRodada } from './lib/formatar.js';
 import { mensagemDeErro } from './lib/api.js';
-import { IconeAmbiente, IconeAuto, IconeCatalogo, IconeConsulta, IconeHistorico, IconeLua, IconePainel, IconeSol } from './componentes/Icones.jsx';
+import { IconeAmbiente, IconeAuto, IconeConsulta, IconeHistorico, IconeLua, IconePainel, IconeSol } from './componentes/Icones.jsx';
 import Painel from './telas/Painel.jsx';
 import Catalogo from './telas/Catalogo.jsx';
 import Consulta from './telas/Consulta.jsx';
 import Historico from './telas/Historico.jsx';
 import Ambiente from './telas/Ambiente.jsx';
+import ConsultaLivre from './telas/ConsultaLivre.jsx';
 
 const NAV = [
   ['painel', 'Painel', IconePainel],
-  ['catalogo', 'Catálogo', IconeCatalogo],
+  // Catálogo escondido do menu para a apresentação (a tela continua em #/catalogo)
   ['consulta', 'Consulta', IconeConsulta],
   ['historico', 'Histórico', IconeHistorico],
   ['ambiente', 'Ambiente', IconeAmbiente],
 ];
-const TITULOS = { painel: 'Visão geral do experimento', catalogo: 'Catálogo de consultas', consulta: 'Consulta', historico: 'Histórico de rodadas', ambiente: 'Ambiente' };
+const TITULOS = { painel: 'Visão geral do experimento', catalogo: 'Catálogo de consultas', consulta: 'Consulta', historico: 'Histórico de rodadas', ambiente: 'Ambiente', 'consulta-livre': 'Nova consulta (ao vivo)' };
 
 function useHash() {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -72,7 +73,7 @@ export default function App() {
   const icone = pref === 'claro' ? <IconeSol /> : pref === 'escuro' ? <IconeLua /> : <IconeAuto />;
   const nomePref = { sistema: 'automático', claro: 'claro', escuro: 'escuro' }[pref];
 
-  const Tela = { painel: Painel, catalogo: Catalogo, consulta: Consulta, historico: Historico, ambiente: Ambiente }[rota.tela];
+  const Tela = { painel: Painel, catalogo: Catalogo, consulta: Consulta, historico: Historico, ambiente: Ambiente, 'consulta-livre': ConsultaLivre }[rota.tela];
 
   return (
     <Contexto.Provider value={ctx}>
@@ -80,7 +81,7 @@ export default function App() {
         <nav className="trilho" aria-label="Telas">
           <a className="marca" href="#/painel" aria-label="TCC Lab, ir para o painel"><span className="logo">TCC<small>Lab</small></span></a>
           {NAV.map(([id, rotulo, Icone]) => (
-            <a key={id} href={montarHash(id, id === 'consulta' ? rota.id : null, id === 'consulta' || id === 'historico' ? { rodada } : {})} aria-current={rota.tela === id ? 'page' : undefined}>
+            <a key={id} href={montarHash(id, id === 'consulta' ? rota.id : null, id === 'consulta' || id === 'historico' ? { rodada } : {})} aria-current={rota.tela === id || (id === 'consulta' && rota.tela === 'consulta-livre') ? 'page' : undefined}>
               <Icone /> <span>{rotulo}</span>
             </a>
           ))}

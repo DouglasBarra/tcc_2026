@@ -173,3 +173,8 @@ export function rotuloPapel(p) {
 export function rotuloOperacao(o) {
   return { insert: 'INSERT', update: 'UPDATE', delete: 'DELETE' }[o] ?? o ?? VAZIO;
 }
+
+/** Legenda de seletividade do catalogo ("alta (< 1% das linhas), media (1% a 20%), baixa (> 20%).") sem ponto final e com acento. */
+export function fmtLegendaSeletividade(t) {
+  return t ? String(t).trim().replace(/\.$/, '').replace(/\bmedia\b/g, 'média') : '';
+}

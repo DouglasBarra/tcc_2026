@@ -44,27 +44,58 @@ input[type='checkbox'] { accent-color: var(--acento); width: 15px; height: 15px;
 .aba[aria-selected='true'] .circulo { background: var(--texto); border-color: var(--texto); color: var(--bg-2); }
 .aba .contador { background: var(--acento-fundo); color: var(--texto); border-radius: 9px; padding: 0 6px; font-size: 12.5px; min-width: 18px; text-align: center; }
 
-/* ---------- selos (pilulas suaves) ---------- */
-.badge {
-  display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border-radius: 4px; font-size: 15px; font-weight: 500;
-  line-height: 20px; border: 1px solid transparent; background: var(--bg-3); color: var(--texto); white-space: nowrap;
-}
-.badge.ok { background: var(--ok-fundo); color: var(--texto); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 35%, transparent); }
-.badge.alerta { background: var(--alerta-fundo); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--alerta) 35%, transparent); }
-.badge.erro { background: var(--erro-fundo); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--erro) 35%, transparent); }
-.badge.info { background: var(--info-fundo); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--info) 35%, transparent); }
-.badge.acento { background: var(--acento-fundo); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acento) 40%, transparent); font-weight: 600; }
+/* ---------- selos: ver "lozenge" no fim do arquivo (estilo Jira/Confluence) ---------- */
 
 /* ---------- avisos e estados vazios ---------- */
-.aviso { display: grid; gap: 4px; padding: 12px 16px; border-radius: var(--raio-g); border: 1px solid var(--borda); background: var(--bg-2); box-shadow: inset 4px 0 0 var(--borda-forte); }
-.aviso.alerta { background: var(--alerta-fundo); border-color: color-mix(in srgb, var(--alerta) 30%, transparent); box-shadow: inset 4px 0 0 var(--alerta); }
-.aviso.erro { background: var(--erro-fundo); border-color: color-mix(in srgb, var(--erro) 30%, transparent); box-shadow: inset 4px 0 0 var(--erro); }
-.aviso.info { background: var(--info-fundo); border-color: color-mix(in srgb, var(--info) 30%, transparent); box-shadow: inset 4px 0 0 var(--info); }
-.aviso.ok { background: var(--ok-fundo); border-color: color-mix(in srgb, var(--ok) 30%, transparent); box-shadow: inset 4px 0 0 var(--ok); }
-.aviso > strong { font-weight: 650; }
+/* avisos, notas e estados vazios: "section message" / panel do Atlassian (Jira/Confluence).
+   Fundo suave, sem borda, cantos de 3px, icone redondo a esquerda, titulo em negrito. Cores nos dois temas. */
+:root {
+  --sm-info-f: #1c2b41; --sm-info-i: #579dff;
+  --sm-alerta-f: #332e1b; --sm-alerta-i: #f5cd47;
+  --sm-erro-f: #42221f; --sm-erro-i: #f87168;
+  --sm-ok-f: #1c3329; --sm-ok-i: #4bce97;
+  --sm-nota-f: #2b273f; --sm-nota-i: #9f8fef;
+  --sm-vazio-f: #22272b; --sm-vazio-i: #8c9bab;
+  --sm-glifo: #1d2125;
+}
+:root[data-tema='claro'] {
+  --sm-info-f: #deebff; --sm-info-i: #0052cc;
+  --sm-alerta-f: #fffae6; --sm-alerta-i: #ff991f;
+  --sm-erro-f: #ffebe6; --sm-erro-i: #de350b;
+  --sm-ok-f: #e3fcef; --sm-ok-i: #00875a;
+  --sm-nota-f: #eae6ff; --sm-nota-i: #5243aa;
+  --sm-vazio-f: #f4f5f7; --sm-vazio-i: #6b778c;
+  --sm-glifo: #ffffff;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema]) {
+    --sm-info-f: #deebff; --sm-info-i: #0052cc;
+    --sm-alerta-f: #fffae6; --sm-alerta-i: #ff991f;
+    --sm-erro-f: #ffebe6; --sm-erro-i: #de350b;
+    --sm-ok-f: #e3fcef; --sm-ok-i: #00875a;
+    --sm-nota-f: #eae6ff; --sm-nota-i: #5243aa;
+    --sm-vazio-f: #f4f5f7; --sm-vazio-i: #6b778c;
+    --sm-glifo: #ffffff;
+  }
+}
+.aviso, .vazio {
+  position: relative; display: grid; gap: 4px; align-content: start;
+  padding: 16px 18px 16px 54px; border-radius: 3px; border: 0; box-shadow: none; color: var(--texto);
+  background: var(--sm-f, var(--sm-nota-f));
+}
+.aviso::before, .vazio::before {
+  position: absolute; left: 18px; top: 17px; content: var(--sm-glifo-txt, 'i');
+  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  font: 800 14px/1 var(--fonte-ui); color: var(--sm-glifo); background: var(--sm-i, var(--sm-nota-i));
+}
+.aviso > strong, .vazio > strong { font-weight: 700; color: var(--texto); }
 .aviso ul { margin: 2px 0 0; padding-left: 18px; }
-.vazio { padding: 24px; border: 1px dashed var(--borda-forte); border-radius: var(--raio-g); color: var(--texto-2); display: grid; gap: 4px; background: var(--bg-2); }
-.vazio strong { color: var(--texto); }
+.aviso.info { --sm-f: var(--sm-info-f); --sm-i: var(--sm-info-i); --sm-glifo-txt: 'i'; }
+.aviso.alerta { --sm-f: var(--sm-alerta-f); --sm-i: var(--sm-alerta-i); --sm-glifo-txt: '!'; }
+.aviso.erro { --sm-f: var(--sm-erro-f); --sm-i: var(--sm-erro-i); --sm-glifo-txt: '×'; }
+.aviso.ok { --sm-f: var(--sm-ok-f); --sm-i: var(--sm-ok-i); --sm-glifo-txt: '✓'; }
+.aviso:not(.info):not(.alerta):not(.erro):not(.ok) { --sm-glifo-txt: '✎'; }
+.vazio { --sm-f: var(--sm-vazio-f); --sm-i: var(--sm-vazio-i); --sm-glifo-txt: '–'; color: var(--texto-2); }
 .carregando { color: var(--texto-2); padding: 8px 0; }
 
 /* ---------- tabelas (grade de dados) ---------- */
@@ -101,8 +132,9 @@ input[type='checkbox'] { accent-color: var(--acento); width: 15px; height: 15px;
 
 /* ---------- pares chave/valor ---------- */
 .kv { display: grid; grid-template-columns: minmax(8em, 42%) minmax(0, 1fr); gap: 4px 16px; margin: 0; }
-.kv dt { color: var(--texto-2); }
+.kv dt { color: var(--texto-2); overflow-wrap: anywhere; }
 .kv dd { margin: 0; overflow-wrap: anywhere; }
+.lista-opcoes { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 15px; }
 
 /* ---------- codigo ---------- */
 .codigo { background: var(--bg); border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px 14px; font-family: var(--fonte-mono); font-size: 15.5px; overflow: auto; max-height: 280px; }
@@ -216,3 +248,76 @@ input[type='checkbox'] { accent-color: var(--acento); width: 15px; height: 15px;
 .grade-painel .cartao, .pilha .cartao { box-shadow: none; }
 .faixa-hipotese { font-size: 18.5px; }
 .faixa-hipotese strong { font-family: var(--fonte-titulo); font-size: 20.5px; }
+
+/* "por que" de cada correcao (aba Prescricao e consulta livre) */
+.porque { display: grid; gap: 14px; margin-top: 14px; padding: 16px 18px; border-radius: var(--raio-g); background: var(--bg); border: 1px solid var(--borda); box-shadow: inset 4px 0 0 var(--acento); }
+.porque-bloco h5 { margin: 0 0 4px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--acento); }
+.porque-bloco p { margin: 4px 0; max-width: 80ch; }
+.porque-bloco ul { margin: 4px 0; padding-left: 20px; }
+.porque-destaque { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.porque-destaque > div { display: grid; }
+.porque-num { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.porque-num.acento { color: var(--acento); }
+.porque-seta { font-size: 24px; color: var(--texto-2); padding: 0 6px; }
+.porque-trechos { list-style: none; padding: 0 !important; display: grid; gap: 6px; }
+.porque-trechos li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.porque-trechos code { background: var(--bg-2); border: 1px solid var(--borda); border-radius: 4px; padding: 2px 6px; }
+.porque-lista { display: grid; gap: 16px; }
+
+/* estatisticas lidas pelo otimizador: coluna em destaque e "o que e" legivel */
+.tabela-estat .estat-coluna { font-weight: 700; font-size: 19px; }
+.tabela-estat tr.com-oque > * { border-bottom: 0; padding-bottom: 4px; }
+.tabela-estat tr.linha-oque td { padding-top: 2px; padding-bottom: 16px; font-size: 17px; line-height: 1.5; color: var(--texto); }
+.tabela-estat .rotulo-oque { font-weight: 700; color: var(--acento); }
+
+/* SQL das correcoes: mostrar inteiro, sem barra de rolagem */
+.codigo.codigo-inteiro { max-height: none; overflow-x: auto; overflow-y: visible; }
+.porque-itens { display: grid; gap: 8px; }
+.porque-itens strong { color: var(--texto); }
+.tabela-estat .estat-amostra { font-size: 19px; }
+.tabela-estat .estat-amostra .sub { font-size: 17.5px; }
+
+/* lozenge no estilo Atlassian (Jira/Confluence): caixa alta, negrito, cantos de 3px, fundo suave.
+   Vale para .lozenge e para todos os selos (.badge) do app. Cores em tokens, nos dois temas. */
+:root {
+  --lz-padrao-f: #3b3d42; --lz-padrao-t: #c7d1db;
+  --lz-amarelo-f: #533f04; --lz-amarelo-t: #f8e6a0;
+  --lz-vermelho-f: #5d1f1a; --lz-vermelho-t: #ffd5d2;
+  --lz-roxo-f: #352c63; --lz-roxo-t: #dfd8fd;
+  --lz-verde-f: #1c3329; --lz-verde-t: #baf3db;
+  --lz-azul-f: #09326c; --lz-azul-t: #cce0ff;
+}
+:root[data-tema='claro'] {
+  --lz-padrao-f: #dfe1e6; --lz-padrao-t: #42526e;
+  --lz-amarelo-f: #fff0b3; --lz-amarelo-t: #7f5f01;
+  --lz-vermelho-f: #ffebe6; --lz-vermelho-t: #bf2600;
+  --lz-roxo-f: #eae6ff; --lz-roxo-t: #403294;
+  --lz-verde-f: #e3fcef; --lz-verde-t: #006644;
+  --lz-azul-f: #deebff; --lz-azul-t: #0747a6;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-tema]) {
+    --lz-padrao-f: #dfe1e6; --lz-padrao-t: #42526e;
+    --lz-amarelo-f: #fff0b3; --lz-amarelo-t: #7f5f01;
+    --lz-vermelho-f: #ffebe6; --lz-vermelho-t: #bf2600;
+    --lz-roxo-f: #eae6ff; --lz-roxo-t: #403294;
+    --lz-verde-f: #e3fcef; --lz-verde-t: #006644;
+    --lz-azul-f: #deebff; --lz-azul-t: #0747a6;
+  }
+}
+.lozenge, .badge {
+  display: inline-flex; align-items: center; gap: 5px; vertical-align: middle;
+  padding: 2px 7px; border-radius: 3px; border: 0; box-shadow: none;
+  font-size: 13.5px; line-height: 18px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
+  background: var(--lz-f, var(--lz-padrao-f)); color: var(--lz-t, var(--lz-padrao-t));
+}
+.lozenge { margin: 0 6px 0 0; }
+/* codigo, hash e numeros dentro do selo mantem a grafia */
+.badge .mono, .badge code, .lozenge .mono { text-transform: none; letter-spacing: 0; }
+.badge .sub { color: inherit; opacity: 0.85; font-size: inherit; }
+.lozenge-padrao { --lz-f: var(--lz-padrao-f); --lz-t: var(--lz-padrao-t); }
+.lozenge-amarelo, .badge.alerta { --lz-f: var(--lz-amarelo-f); --lz-t: var(--lz-amarelo-t); }
+.lozenge-vermelho, .badge.erro { --lz-f: var(--lz-vermelho-f); --lz-t: var(--lz-vermelho-t); }
+.lozenge-roxo, .badge.acento { --lz-f: var(--lz-roxo-f); --lz-t: var(--lz-roxo-t); }
+.lozenge-verde, .badge.ok { --lz-f: var(--lz-verde-f); --lz-t: var(--lz-verde-t); }
+.lozenge-azul, .badge.info { --lz-f: var(--lz-azul-f); --lz-t: var(--lz-azul-t); }

@@ -27,6 +27,10 @@ from .adaptadores import GerenteAnalise, AdaptadorDiagnostico, carregar_adaptado
 from .ao_vivo import (AoVivo, AoVivoDesabilitado, BancoNaoPermitido, ColetaEmAndamento, EntradaInvalida)
 from .catalogo_svc import CatalogoIndisponivel, carregar_todos, consulta_detalhe, consulta_dict, legenda_seletividade
 from .config import Configuracao
+from .consulta_livre import ConsultaLivre
+from .consultas_salvas import ArmazemConsultasLivres, eh_id_salva
+from .estatisticas_svc import detalhar as detalhar_estatisticas
+from .prescricao_svc import ServicoPrescricao, colunas_do_catalogo
 from .trava import Trava, TravaOcupada
 
 ID_CONSULTA_RE = r"^[A-Za-z][A-Za-z0-9_-]{0,20}$"
@@ -50,6 +54,23 @@ class CorpoValidacao(BaseModel):
     aquecimentos: int = 3
     titulo: str | None = Field(None, max_length=200)
     semente: int = 20261025
+
+
+class CorpoConsultaLivre(BaseModel):
+    sql: str = Field(..., max_length=20_000)
+    nome: str | None = Field(None, max_length=120)
+    banco: str | None = None
+    verificar: bool = True
+
+
+class ItemEstatistica(BaseModel):
+    tabela: str = Field(..., max_length=256)
+    estatistica: str = Field(..., max_length=128)
+
+
+class CorpoEstatisticas(BaseModel):
+    banco: str | None = None
+    itens: list[ItemEstatistica] = Field(..., max_length=40)
 
 
 class CorpoDiagnosticoSalvo(BaseModel):
@@ -83,6 +104,8 @@ def create_app(config: Configuracao | None = None, fabrica_conexao: Callable[[st
     diag = diagnostico or d0
     trava = Trava()
     cat_cache = _CatalogoCache(cfg)
+    presc = ServicoPrescricao(cfg.catalogo.parent / "schema_so2010.json")
+    app_presc = presc  # exposto em app.state.presc para outros caminhos (ex.: ao vivo)
     _cfg_nucleo_pronto: dict = {}
 
     def get_cfg_nucleo() -> ConfigNucleo:
@@ -104,6 +127,7 @@ def create_app(config: Configuracao | None = None, fabrica_conexao: Callable[[st
 
     app = FastAPI(title="TCC Lab", version=__version__, docs_url="/api/docs", openapi_url="/api/openapi.json")
     app.state.cfg, app.state.trava, app.state.ao_vivo, app.state.gerente, app.state.diag = cfg, trava, ao_vivo, gerente, diag
+    app.state.presc = app_presc
 
     # ------------------------------------------------------------------ erros
     def _erro(status: int, codigo: str, detalhe: str, **extra) -> JSONResponse:
@@ -358,6 +382,23 @@ def create_app(config: Configuracao | None = None, fabrica_conexao: Callable[[st
         return {"origem": "catalogo", "query_id": query_id, "rotulo_plano": corpo.rotulo_plano,
                 "diagnostico": diag.executar(achada.sql_original, xml)}
 
+    @app.get("/api/consultas/{query_id}/prescricao")
+    def prescricao_offline(query_id: str):
+        """Prescricao gerada por tcclab.prescricao (com justificativas) sobre o SQL do catalogo e o plano salvo; offline."""
+        exigir_consulta_id(query_id)
+        achada = next((q for q, _ in cat_cache.obter()[0] if q.id == query_id), None)
+        if not achada:
+            raise HTTPException(404, f"consulta '{query_id}' não está no catálogo")
+        xml, rotulo = None, None
+        for r in ("original.real", "original.estimado"):
+            xml, _ = P.ler_plano_salvo(cfg, query_id, r)
+            if xml is not None:
+                rotulo = r
+                break
+        cols = colunas_do_catalogo(achada.antipadrao, achada.sql_reescrita)
+        ddl_cat = "\n".join(x for x in (achada.indice, getattr(achada, "indice_original", None)) if x)
+        return {"query_id": query_id, "rotulo_plano": rotulo, **presc.gerar(achada.sql_original, xml, cols, ddl_cat)}
+
     # ------------------------------------------------------------------ ao vivo
     @app.get("/api/ao-vivo")
     def ao_vivo_estado():
@@ -381,6 +422,70 @@ def create_app(config: Configuracao | None = None, fabrica_conexao: Callable[[st
         job = ao_vivo.obter(job_id)
         if not job:
             raise HTTPException(404, "trabalho não encontrado")
+        return job.como_dict()
+
+    # ------------------------------------------------------------------ consulta livre ao vivo (log por etapas; nada e gravado)
+    if fabrica_conexao is not None:
+        def fabrica_verif(banco: str, _timeout_s: float) -> Conexao:
+            return fabrica_conexao(banco)
+    elif cfg.ao_vivo_habilitado:
+        def fabrica_verif(banco: str, timeout_s: float) -> Conexao:
+            from dataclasses import replace as _replace
+            from tcclab.driver import conectar as _conectar
+            return _conectar(_replace(get_cfg_nucleo(), query_timeout=timeout_s), banco)
+    else:
+        fabrica_verif = None
+
+    def _host_sql() -> str:
+        c = get_cfg_nucleo()
+        return f"{c.host}:{c.port}"
+
+    salvas = ArmazemConsultasLivres(cfg.ao_vivo_dir / "consultas-livres.json")
+    app.state.consultas_salvas = salvas
+    livre = ConsultaLivre(ao_vivo, diag, lambda: app.state.presc, fabrica_verif, _host_sql, ao_salvar=salvas.salvar)
+    app.state.consulta_livre = livre
+
+    @app.post("/api/ao-vivo/consulta-livre", status_code=202)
+    def consulta_livre_iniciar(corpo: CorpoConsultaLivre):
+        return livre.iniciar(corpo.sql, corpo.banco, corpo.verificar, corpo.nome).como_dict()
+
+    @app.post("/api/ao-vivo/estatisticas")
+    def ao_vivo_estatisticas(corpo: CorpoEstatisticas):
+        """Coluna, origem e amostragem das estatisticas citadas num plano (so metadados do catalogo do banco)."""
+        ao_vivo._exigir_disponivel()
+        alvo = ao_vivo._banco(corpo.banco)
+        con = ao_vivo.fabrica(alvo)
+        try:
+            return {"banco": alvo, "itens": detalhar_estatisticas(con, [i.model_dump() for i in corpo.itens])}
+        finally:
+            try:
+                con.fechar()
+            except Exception:  # noqa: BLE001
+                pass
+
+    # consultas livres salvas (N1, N2...): aparecem na lista lateral; nao sao rodada, nao entram em graficos
+    @app.get("/api/consultas-livres")
+    def consultas_livres_listar():
+        return {"consultas": salvas.listar()}
+
+    @app.get("/api/consultas-livres/{qid}")
+    def consultas_livres_obter(qid: str):
+        c = salvas.obter(qid) if eh_id_salva(qid) else None
+        if not c:
+            raise HTTPException(404, "consulta salva não encontrada")
+        return c
+
+    @app.delete("/api/consultas-livres/{qid}")
+    def consultas_livres_excluir(qid: str):
+        if not eh_id_salva(qid) or not salvas.excluir(qid):
+            raise HTTPException(404, "consulta salva não encontrada")
+        return {"excluida": qid}
+
+    @app.get("/api/ao-vivo/consulta-livre/{job_id}")
+    def consulta_livre_obter(job_id: str):
+        job = livre.obter(job_id)
+        if not job:
+            raise HTTPException(404, "trabalho não encontrado (o servidor pode ter sido reiniciado)")
         return job.como_dict()
 
     # ------------------------------------------------------------------ interface web (build do Vite)

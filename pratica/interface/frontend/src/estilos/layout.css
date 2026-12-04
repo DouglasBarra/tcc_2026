@@ -90,13 +90,17 @@ main { grid-area: main; min-height: 0; overflow: auto; }
 .editor-barra .titulo { font-family: var(--fonte-titulo); font-weight: 600; font-size: 24px; margin-right: 4px; }
 .editor-corpo { flex: 1; min-height: 0; overflow: hidden; }
 .cm-editor { height: 100%; }
-.divisor { flex: none; height: 6px; background: var(--bg); border-block: 1px solid var(--borda); cursor: row-resize; position: relative; touch-action: none; }
-.divisor::after { content: ''; position: absolute; left: 50%; top: 2px; width: 40px; height: 3px; margin-left: -20px; border-radius: 2px; background: var(--borda-forte); }
+.divisor { flex: none; height: 12px; background: var(--bg); border-block: 1px solid var(--borda); cursor: row-resize; position: relative; touch-action: none; }
+.divisor::after { content: ''; position: absolute; left: 50%; top: 4px; width: 40px; height: 3px; margin-left: -20px; border-radius: 2px; background: var(--borda-forte); }
 .divisor:hover::after, .divisor:focus-visible::after { background: var(--acento); }
 .painel-abas { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--bg); }
 .painel-corpo { flex: 1; min-height: 0; overflow: auto; padding: 20px 24px 40px; }
 .painel-corpo > * + * { margin-top: 16px; }
-.btn-lateral { display: none; }
+.btn-lateral { display: inline-flex; }
+/* modo apresentacao: lista escondida e area da consulta ampliada */
+.consulta.lateral-fechada { grid-template-columns: minmax(0, 1fr); }
+.consulta.lateral-fechada .lateral { display: none; }
+.consulta.lateral-fechada .area { zoom: var(--escala-apresentacao, 1.25); }
 
 @media (max-width: 900px) {
   .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr); grid-template-areas: 'trilho' 'topo' 'faixas' 'main'; }
@@ -119,3 +123,6 @@ main { grid-area: main; min-height: 0; overflow: auto; }
   .topo .espaco { display: none; }
   .topo .ferramentas { flex-wrap: wrap; width: 100%; }
 }
+/* consultas escritas ao vivo e salvas (N1, N2...) na lista lateral */
+.ponto.ao-vivo { background: var(--info, #2f6fde); border-color: var(--info, #2f6fde); }
+.grupo-novas > summary { color: var(--acento); }

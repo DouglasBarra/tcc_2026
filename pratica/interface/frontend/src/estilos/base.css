@@ -29,7 +29,8 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
 }
 .pular:focus { top: 8px; }
 .so-leitor {
-  position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  position: absolute !important; top: 0; left: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  /* top/left: sem eles o elemento fica na posicao estatica e, se nenhum ancestral for posicionado, escapa da rolagem interna e estica a pagina */
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

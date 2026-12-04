@@ -1,10 +1,15 @@
 import { Num } from '../../componentes/Num.jsx';
 import { Aviso, Badge, EstadoVazio } from '../../componentes/EstadoVazio.jsx';
 import { fmtNum, VAZIO } from '../../lib/formatar.js';
+import { useApi } from '../../hooks/useApi.js';
+import { mensagemDeErro } from '../../lib/api.js';
+import { PorQueIndice, PorQueReescrita } from './PorQue.jsx';
+
+export { ResultadoPrescricao } from './PorQue.jsx';
 
 function Codigo({ rotulo, texto }) {
   return (
-    <div className="codigo">
+    <div className="codigo codigo-inteiro">
       <span className="rotulo">{rotulo}</span>
       <pre>{texto ?? VAZIO}</pre>
     </div>
@@ -25,7 +30,11 @@ export function motivoSemNativo(detalhe, validacao) {
   return 'A coleta não registrou índice sugerido pelo otimizador para esta consulta.';
 }
 
-export default function Prescricao({ detalhe, validacao, escrita, rodada }) {
+export default function Prescricao({ id, detalhe, validacao, escrita, rodada }) {
+  const gerada = useApi(id ? `/api/consultas/${id}/prescricao` : null);
+  const g = gerada.dados?.disponivel && !gerada.dados?.erro ? gerada.dados.resultado : null;
+  const indicesCat = (g?.indices ?? []).filter((i) => i.igual_ao_catalogo);
+  const indicesExtras = (g?.indices ?? []).filter((i) => !i.igual_ao_catalogo && i.decisao === 'propor');
   const planej = detalhe.variantes_planejadas ?? [];
   const nativo = planej.find((v) => v.kind === 'nativo');
   const presc = planej.find((v) => v.kind === 'prescricao') ?? planej.find((v) => v.kind === 'indice');
@@ -36,9 +45,12 @@ export default function Prescricao({ detalhe, validacao, escrita, rodada }) {
   return (
     <>
       <div className="camada"><span className="numero" aria-hidden="true">3</span><h2>Prescrição: reescrita e índice</h2></div>
-      <Aviso tipo="info" titulo="Prescrição declarada no catálogo">
-        Os textos abaixo foram escritos pelo autor em {detalhe.arquivo}. A geração automática (reescrita segura e ordem das colunas do índice) ainda não existe no núcleo; quando existir, aparece nesta aba com sua justificativa.
-      </Aviso>
+      <p className="nota">
+        A reescrita e o índice medidos no experimento estão declarados em {detalhe.arquivo}. O “por quê” de cada correção é gerado pelo módulo de prescrição do framework (tcclab.prescricao), a partir do plano de execução real salvo{gerada.dados?.rotulo_plano ? ` (${gerada.dados.rotulo_plano})` : ''} e do esquema do banco. Nas 19 consultas do catálogo, o índice gerado por esse módulo coincide com o declarado.
+      </p>
+      {gerada.erro ? <Aviso tipo="erro" titulo="Justificativas indisponíveis">{mensagemDeErro(gerada.erro)}</Aviso> : null}
+      {gerada.dados && !gerada.dados.disponivel ? <Aviso tipo="alerta" titulo="Justificativas indisponíveis">{gerada.dados.motivo}</Aviso> : null}
+      {gerada.dados?.erro ? <Aviso tipo="erro" titulo="O módulo de prescrição falhou">{gerada.dados.erro}</Aviso> : null}
 
       {detalhe.sql_reescrita ? (
         <section className="cartao" aria-labelledby="p-rew">
@@ -55,6 +67,7 @@ export default function Prescricao({ detalhe, validacao, escrita, rodada }) {
               Equivalência verificada por hash de multiconjunto das linhas, antes de medir: <Num valor={eq.linhas} origem={{ rodada, tabela: 'coleta_consulta', metrica: 'equivalencia_json.linhas', experiment_id: validacao.dados?.experimento?.experiment_id }} rotulo="linhas do resultado" /> linhas.
             </div>
           ) : null}
+          {g?.reescrita_final ? <div className="corpo"><PorQueReescrita rw={g.reescrita_final} mostrarStatus={false} /></div> : null}
         </section>
       ) : (
         <EstadoVazio titulo="Esta consulta não tem reescrita no catálogo" motivo="Classe AP4 (varredura por falta de índice) é tratada só com índice." />
@@ -74,9 +87,24 @@ export default function Prescricao({ detalhe, validacao, escrita, rodada }) {
               Medido na coleta: <Num valor={ind.paginas} origem={{ rodada, tabela: 'escrita_indice', metrica: 'paginas', nota: `índice ${ind.nome}` }} rotulo="páginas do índice" /> páginas usadas; criação em <Num valor={ind.criacao_ms} formato={(x) => `${fmtNum(x, 1)} ms`} origem={{ rodada, tabela: 'escrita_indice', metrica: 'criacao_ms', nota: `índice ${ind.nome}` }} rotulo="tempo de criação" />. Custo de escrita completo na aba Validação.
             </p>
           ) : <p className="nota">Tamanho e custo de escrita do índice: sem medição nesta rodada.</p>}
-          <p className="nota">Justificativa da ordem das colunas: não gerada (marco M3). A ordem acima é a declarada pelo autor.</p>
+          {indicesCat.map((ind) => <PorQueIndice key={ind.ddl} ind={ind} />)}
+          {g && presc?.ddl_aplicar && !indicesCat.length ? <p className="nota">O módulo de prescrição não gerou um índice igual ao declarado para esta consulta; veja as sugestões abaixo.</p> : null}
         </div>
       </section>
+
+      {indicesExtras.length ? (
+        <section className="cartao" aria-labelledby="p-extra-gerado">
+          <header><h3 id="p-extra-gerado">Outros índices sugeridos pelo módulo</h3><Badge>não medidos no experimento</Badge></header>
+          <div className="corpo" style={{ display: 'grid', gap: 12 }}>
+            {indicesExtras.map((ind) => (
+              <div key={ind.ddl} style={{ display: 'grid', gap: 8 }}>
+                <Codigo rotulo={`Sugestão para ${ind.tabela}`} texto={ind.ddl} />
+                <PorQueIndice ind={ind} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="cartao" aria-labelledby="p-nat">
         <header><h3 id="p-nat">C. Índice sugerido pelo otimizador (braço de comparação)</h3></header>
